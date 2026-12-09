@@ -1,0 +1,6 @@
+cafe_id,name,chain,address,city,state,zip,lat,lon,hours,hours_raw,status,location_source,source_url,fetched_at
+haraz_mi_detroit-garfield-st,Haraz Coffee House Detroit,Haraz,119 Garfield St,Detroit,MI,48201,,,,,closed,wayback_capture,https://web.archive.org/web/20260102155507id_/https://harazcoffeehouse.com/pages/locations,2026-01-02T15:55:07Z
+haraz_ky_louisville-s-4th-st,Haraz Coffee House Louisville,Haraz,655 S 4th St,Louisville,KY,40202,,,,,closed,wayback_capture,https://web.archive.org/web/20240224113637id_/https://harazcoffeehouse.com/pages/locations,2024-02-24T11:36:37Z
+haraz_ky_louisville-highland-ave,Haraz Coffee House Louisville,Haraz,1541 Highland Ave,Louisville,KY,40204,,,,,closed,wayback_capture,https://web.archive.org/web/20240224113637id_/https://harazcoffeehouse.com/pages/locations,2024-02-24T11:36:37Z
+arwa_austin-tx,"Austin, TX",Arwa,11331 N Lamar Blvd,Austin,TX,78753,,,,,closed,wayback_capture,https://web.archive.org/web/20251107152450id_/https://www.arwacoffee.com/locations/,2025-11-07T15:24:50Z
+qamaria_commerce-n-commerce-rd-mi,"Commerce, MI",Qamaria,1273 N Commerce Rd,Commerce Township,MI,48382,42.5967011,-83.4921551,,,closed,wayback_capture,https://web.archive.org/web/20221010203833id_/https://www.qamariacoffee.com/cafes,2022-10-10T20:38:33Z

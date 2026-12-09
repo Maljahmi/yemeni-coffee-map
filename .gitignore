@@ -1,0 +1,23 @@
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+_targets/
+data/raw/**
+!data/raw/.gitkeep
+!data/raw/MANIFEST.csv
+output/cache/
+.venv/
+__pycache__/
+*.log
+*.gpkg
+yemeni-coffee-kit/
+yemeni-coffee-kit-fixed.zip
+tests/testthat/_snaps/
+.Renviron
+
+# generated site files (rerun site/make_site_page.R)
+site/dist/
+
+# third-party page copies kept locally only (dates derived from them are in data/clean)
+data/manual/wayback_browser/*.html

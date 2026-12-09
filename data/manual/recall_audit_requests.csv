@@ -1,0 +1,52 @@
+fetched_at,place,host,url,purpose,status,bytes,file
+20261121T065625Z,"Dearborn and Hamtramck, MI",www.freep.com,https://www.freep.com/robots.txt,robots.txt,200,12903,www_freep_com_robots_txt_20261121T065625Z.txt
+20261121T065628Z,"Dearborn and Hamtramck, MI",www.metrotimes.com,https://www.metrotimes.com/robots.txt,robots.txt,200,85,www_metrotimes_com_robots_txt_20261121T065628Z.txt
+20261121T065628Z,"Dearborn and Hamtramck, MI",www.arabamericannews.com,https://www.arabamericannews.com/robots.txt,robots.txt,200,96,www_arabamericannews_com_robots_txt_20261121T065628Z.txt
+20261121T065628Z,"Dearborn and Hamtramck, MI",detroit.eater.com,https://detroit.eater.com/robots.txt,robots.txt,200,5660,detroit_eater_com_robots_txt_20261121T065628Z.txt
+20261121T065629Z,"Bay Ridge, Brooklyn, NY",www.brooklynpaper.com,https://www.brooklynpaper.com/robots.txt,robots.txt,200,4422,www_brooklynpaper_com_robots_txt_20261121T065629Z.txt
+20261121T065630Z,"Bay Ridge, Brooklyn, NY",www.bklyner.com,https://www.bklyner.com/robots.txt,robots.txt,200,210,www_bklyner_com_robots_txt_20261121T065630Z.txt
+20261121T065630Z,"Bay Ridge, Brooklyn, NY",brooklyneagle.com,https://brooklyneagle.com/robots.txt,robots.txt,403,5363,brooklyneagle_com_robots_txt_20261121T065630Z.txt
+20261121T065630Z,"Bay Ridge, Brooklyn, NY",ny.eater.com,https://ny.eater.com/robots.txt,robots.txt,200,5650,ny_eater_com_robots_txt_20261121T065630Z.txt
+20261121T065630Z,"Buffalo and Lackawanna, NY",buffalonews.com,https://buffalonews.com/robots.txt,robots.txt,200,10449,buffalonews_com_robots_txt_20261121T065630Z.txt
+20261121T065631Z,"Buffalo and Lackawanna, NY",buffalorising.com,https://buffalorising.com/robots.txt,robots.txt,403,52,buffalorising_com_robots_txt_20261121T065631Z.txt
+20261121T065631Z,"Buffalo and Lackawanna, NY",investigativepost.org,https://investigativepost.org/robots.txt,robots.txt,200,2734,investigativepost_org_robots_txt_20261121T065631Z.txt
+20261121T065631Z,"Buffalo and Lackawanna, NY",www.wgrz.com,https://www.wgrz.com/robots.txt,robots.txt,200,444,www_wgrz_com_robots_txt_20261121T065631Z.txt
+20261121T065631Z,"Visalia and Delano, CA",www.visaliatimesdelta.com,https://www.visaliatimesdelta.com/robots.txt,robots.txt,200,12790,www_visaliatimesdelta_com_robots_txt_20261121T065631Z.txt
+20261121T065633Z,"Visalia and Delano, CA",www.fresnobee.com,https://www.fresnobee.com/robots.txt,robots.txt,200,11484,www_fresnobee_com_robots_txt_20261121T065633Z.txt
+20261121T065634Z,"Visalia and Delano, CA",www.bakersfield.com,https://www.bakersfield.com/robots.txt,robots.txt,200,4244,www_bakersfield_com_robots_txt_20261121T065634Z.txt
+20261121T065635Z,"Visalia and Delano, CA",www.visaliachamber.org,https://www.visaliachamber.org/robots.txt,robots.txt,200,1513,www_visaliachamber_org_robots_txt_20261121T065635Z.txt
+20261121T065635Z,"Paterson, NJ",www.northjersey.com,https://www.northjersey.com/robots.txt,robots.txt,200,12763,www_northjersey_com_robots_txt_20261121T065635Z.txt
+20261121T065637Z,"Paterson, NJ",www.tapinto.net,https://www.tapinto.net/robots.txt,robots.txt,200,2143,www_tapinto_net_robots_txt_20261121T065637Z.txt
+20261121T065637Z,"Paterson, NJ",patersontimes.com,https://patersontimes.com/robots.txt,robots.txt,200,447,patersontimes_com_robots_txt_20261121T065637Z.txt
+20261121T065637Z,"Paterson, NJ",njmonthly.com,https://njmonthly.com/robots.txt,robots.txt,200,2189,njmonthly_com_robots_txt_20261121T065637Z.txt
+20261121T065652Z,"Dearborn and Hamtramck, MI",www.metrotimes.com,https://www.metrotimes.com/robots.txt,robots.txt,200,85,www_metrotimes_com_robots_txt_20261121T065652Z.txt
+20261121T065658Z,"Dearborn and Hamtramck, MI",www.metrotimes.com,https://www.metrotimes.com/search/?q=yemeni+coffee,site search,404,146188,www_metrotimes_com_search_q_yemeni_coffee_20261121T065658Z.txt
+20261121T065658Z,"Dearborn and Hamtramck, MI",www.arabamericannews.com,https://www.arabamericannews.com/robots.txt,robots.txt,200,96,www_arabamericannews_com_robots_txt_20261121T065658Z.txt
+20261121T065712Z,"Dearborn and Hamtramck, MI",www.arabamericannews.com,https://www.arabamericannews.com/?s=yemeni+coffee,site search,200,110350,www_arabamericannews_com_s_yemeni_coffee_20261121T065712Z.txt
+20261121T065712Z,"Bay Ridge, Brooklyn, NY",www.brooklynpaper.com,https://www.brooklynpaper.com/robots.txt,robots.txt,200,4422,www_brooklynpaper_com_robots_txt_20261121T065712Z.txt
+20261121T065717Z,"Bay Ridge, Brooklyn, NY",www.brooklynpaper.com,https://www.brooklynpaper.com/?s=yemeni+coffee,site search,200,94533,www_brooklynpaper_com_s_yemeni_coffee_20261121T065717Z.txt
+20261121T065718Z,"Bay Ridge, Brooklyn, NY",www.bklyner.com,https://www.bklyner.com/robots.txt,robots.txt,200,210,www_bklyner_com_robots_txt_20261121T065718Z.txt
+20261121T065723Z,"Bay Ridge, Brooklyn, NY",www.bklyner.com,https://www.bklyner.com/?s=yemeni+coffee,site search,200,64501,www_bklyner_com_s_yemeni_coffee_20261121T065723Z.txt
+20261121T065723Z,"Buffalo and Lackawanna, NY",buffalonews.com,https://buffalonews.com/robots.txt,robots.txt,200,10449,buffalonews_com_robots_txt_20261121T065723Z.txt
+20261121T065723Z,"Buffalo and Lackawanna, NY",investigativepost.org,https://investigativepost.org/robots.txt,robots.txt,200,2734,investigativepost_org_robots_txt_20261121T065723Z.txt
+20261121T065729Z,"Buffalo and Lackawanna, NY",investigativepost.org,https://investigativepost.org/?s=yemeni+coffee,site search,200,78387,investigativepost_org_s_yemeni_coffee_20261121T065729Z.txt
+20261121T065729Z,"Visalia and Delano, CA",www.bakersfield.com,https://www.bakersfield.com/robots.txt,robots.txt,200,4244,www_bakersfield_com_robots_txt_20261121T065729Z.txt
+20261121T065735Z,"Visalia and Delano, CA",www.bakersfield.com,https://www.bakersfield.com/search/?q=yemeni+coffee,site search,200,294675,www_bakersfield_com_search_q_yemeni_coffee_20261121T065735Z.txt
+20261121T065735Z,"Paterson, NJ",patersontimes.com,https://patersontimes.com/robots.txt,robots.txt,200,447,patersontimes_com_robots_txt_20261121T065735Z.txt
+20261121T065735Z,"Paterson, NJ",njmonthly.com,https://njmonthly.com/robots.txt,robots.txt,200,2189,njmonthly_com_robots_txt_20261121T065735Z.txt
+20261121T065812Z,"Dearborn and Hamtramck, MI",arabamericannews.com,https://arabamericannews.com/robots.txt,robots.txt,200,96,arabamericannews_com_robots_txt_20261121T065812Z.txt
+20261121T065817Z,"Dearborn and Hamtramck, MI",arabamericannews.com,https://arabamericannews.com/2024/10/26/the-booming-coffee-culture-in-dearborn-and-dearborn-heights/,article,200,108370,arabamericannews_com_2024_10_26_the_booming_coffee_culture_in_dearborn_and_dearb_20261121T065817Z.txt
+20261121T065822Z,"Dearborn and Hamtramck, MI",arabamericannews.com,https://arabamericannews.com/2022/09/01/qamaria-coffee-opens-fifth-cafe-location-on-the-border-of-dearborn-dearborn-heights/,article,200,101796,arabamericannews_com_2022_09_01_qamaria_coffee_opens_fifth_cafe_location_on_the__20261121T065822Z.txt
+20261121T065822Z,"Visalia and Delano, CA",www.bakersfield.com,https://www.bakersfield.com/entertainment/food/the-dish-new-options-brewing-with-mokha-cafe/article_e7679704-8275-11ee-8948-df6970bd2a41.html,article,200,485229,www_bakersfield_com_entertainment_food_the_dish_new_options_brewing_with_mokha_c_20261121T065822Z.txt
+20261121T065938Z,"Bay Ridge, Brooklyn, NY",www.brooklynpaper.com,https://www.brooklynpaper.com/search/yemeni+coffee/,article,200,94677,www_brooklynpaper_com_search_yemeni_coffee__20261121T065938Z.txt
+20261121T065948Z,"Bay Ridge, Brooklyn, NY",www.brooklynpaper.com,https://www.brooklynpaper.com/bilquis-coffee-yemen-history-bay-ridge/,article,200,121878,www_brooklynpaper_com_bilquis_coffee_yemen_history_bay_ridge__20261121T065948Z.txt
+20261121T070010Z,"Dearborn and Hamtramck, MI",www.arabamericannews.com,https://www.arabamericannews.com/?s=jabal+coffee,site search,200,76581,www_arabamericannews_com_s_jabal_coffee_20261121T070010Z.txt
+20261121T070019Z,"Dearborn and Hamtramck, MI",www.arabamericannews.com,https://www.arabamericannews.com/?s=finjan,site search,200,71785,www_arabamericannews_com_s_finjan_20261121T070019Z.txt
+20261121T070029Z,"Dearborn and Hamtramck, MI",www.arabamericannews.com,https://www.arabamericannews.com/?s=shibam+coffee,site search,200,71787,www_arabamericannews_com_s_shibam_coffee_20261121T070029Z.txt
+20261121T070038Z,"Dearborn and Hamtramck, MI",www.arabamericannews.com,https://www.arabamericannews.com/?s=yemeni+cafe+hamtramck,site search,200,75916,www_arabamericannews_com_s_yemeni_cafe_hamtramck_20261121T070038Z.txt
+20261121T070055Z,"Bay Ridge, Brooklyn, NY",www.brooklynpaper.com,https://www.brooklynpaper.com/search/yemeni/,site search,200,125523,www_brooklynpaper_com_search_yemeni__20261121T070055Z.txt
+20261121T070100Z,"Bay Ridge, Brooklyn, NY",www.brooklynpaper.com,https://www.brooklynpaper.com/search/yemeni+cafe/,site search,200,97686,www_brooklynpaper_com_search_yemeni_cafe__20261121T070100Z.txt
+20261121T070101Z,"Bay Ridge, Brooklyn, NY",www.bklyner.com,https://www.bklyner.com/?s=yemeni,site search,200,64501,www_bklyner_com_s_yemeni_20261121T070101Z.txt
+20261121T070107Z,"Visalia and Delano, CA",www.bakersfield.com,https://www.bakersfield.com/search/?q=delano+yemeni,site search,200,290815,www_bakersfield_com_search_q_delano_yemeni_20261121T070107Z.txt
+20261121T070112Z,"Visalia and Delano, CA",www.bakersfield.com,https://www.bakersfield.com/search/?q=yemeni+cafe,site search,200,282683,www_bakersfield_com_search_q_yemeni_cafe_20261121T070112Z.txt
+20261121T070116Z,"Paterson, NJ",www.tapinto.net,https://www.tapinto.net/towns/paterson/sections/food-and-drink,site search,403,919,www_tapinto_net_towns_paterson_sections_food_and_drink_20261121T070116Z.txt

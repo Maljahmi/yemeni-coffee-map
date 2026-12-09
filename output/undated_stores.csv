@@ -1,0 +1,25 @@
+cafe_id,date_lower,date_upper,date_source,date_confidence,date_notes,date_class,name,chain,city,state,status
+delah_berkeley-euclid-ave,2010-01-01,2026-11-21,floor_2010;locator_fetch,low,,undated,Delah Coffee,,Berkeley,CA,open
+osm_node_11708133599,2010-01-01,2026-11-20,floor_2010;locator_fetch,low,,undated,Milyar Coffee,,Berkeley,CA,closed
+osm_node_368204311,2010-01-01,2026-11-20,floor_2010;locator_fetch,low,,undated,Sana’a Cafe,,Berkeley,CA,open
+delah_dublin-amador-plaza-rd,2010-01-01,2026-11-21,floor_2010;locator_fetch,low,,undated,Delah Coffee,,Dublin,CA,open
+osm_node_13121933553,2010-01-01,2026-11-20,floor_2010;locator_fetch,low,,undated,Bab Al-Yemen Cafe,,Fresno,CA,open
+delah_oakland-w-grand-ave,2010-01-01,2026-11-21,floor_2010;locator_fetch,low,,undated,Delah Coffee,,Oakland,CA,open
+osm_node_1378048909,2010-01-01,2026-11-20,floor_2010;locator_fetch,low,,undated,Sana'a Cafe,,Oakland,CA,open
+osm_node_1186413938,2010-01-01,2026-11-20,floor_2010;locator_fetch,low,,undated,Sana'a Café,,Oakland,CA,open
+osm_node_12306490648,2010-01-01,2026-11-20,floor_2010;locator_fetch,low,,undated,Sana’a Cafe,,Redwood City,CA,open
+osm_node_7229119237,2010-01-01,2026-11-20,floor_2010;locator_fetch,low,,undated,Sana'a Cafe,,Sacramento,CA,open
+delah_san-diego-30th-st,2010-01-01,2026-11-21,floor_2010;locator_fetch,low,,undated,Delah Coffee,,San Diego,CA,open
+delah_san-francisco-4th-st,2010-01-01,2026-11-21,floor_2010;locator_fetch,low,,undated,Delah Coffee,,San Francisco,CA,open
+delah_san-francisco-sansome-st,2010-01-01,2026-11-21,floor_2010;locator_fetch,low,,undated,Delah Coffee,,San Francisco,CA,open
+osm_node_13950958443,2010-01-01,2026-11-20,floor_2010;locator_fetch,low,,undated,Sana'a Cafe,,San Francisco,CA,open
+osm_node_10859142502,2010-01-01,2026-11-20,floor_2010;locator_fetch,low,,undated,Sana’a Cafe,,San Francisco,CA,open
+osm_node_5671323711,2010-01-01,2026-11-20,floor_2010;locator_fetch,low,,undated,Qishr Coffee House,,San Jose,CA,open
+delah_naperville-il-route-59,2010-01-01,2026-11-21,floor_2010;locator_fetch,low,,undated,Delah Coffee,,Naperville,IL,open
+osm_node_8264940955,2010-01-01,2026-11-20,floor_2010;locator_fetch,low,,undated,1450 Mokha,,Fairview,NY,open
+osm_node_8399620911,2010-01-01,2026-11-20,floor_2010;locator_fetch,low,,undated,Shibam Coffee,,Latham,NY,open
+osm_node_10822653418,2010-01-01,2026-11-20,floor_2010;locator_fetch,low,,undated,Asal Yemen,,New York,NY,open
+osm_node_9834107264,2010-01-01,2026-11-20,floor_2010;locator_fetch,low,,undated,Hemo Cafe,,New York,NY,open
+osm_node_14030223449,2010-01-01,2026-11-20,floor_2010;locator_fetch,low,,undated,Yemeni Corner Coffeehouse,,,PA,open
+osm_node_12474926959,2010-01-01,2026-11-20,floor_2010;locator_fetch,low,,undated,Sayfani Yemeni Coffee House,,Allen,TX,open
+osm_way_1380050084,2010-01-01,2026-11-20,floor_2010;locator_fetch,low,,undated,Mazajj Organic Coffee,,Houston,TX,open

@@ -1,0 +1,238 @@
+chain,status,cafe_id,name,city,state,lat,lon
+Arwa,both,arwa_bucktown-il,Arwa Yemeni Cafe,Chicago,IL,41.9171488,-87.6876795
+Arwa,both,arwa_frisco-texas,Arwa Yemeni Coffee,Frisco,TX,33.1058841,-96.8084819
+Arwa,both,arwa_westheimer-rd-tx,Arwa Coffee,Houston,TX,29.7364634,-95.5409623
+Arwa,both,arwa_irving-las-colinas-texas,Arwa Yemeni Coffee,,TX,32.9121101,-96.9619859
+Arwa,locator_only,arwa_sunnyvale-ca,"Sunnyvale, CA",Sunnyvale,CA,37.402966954931,-122.005305070985
+Arwa,locator_only,arwa_new-haven-ct,"New Haven, CT",New Haven,CT,41.310274850322,-72.920521061091
+Arwa,locator_only,arwa_temple-terrace-florida,"Temple Terrace, Florida",Temple Terrace,FL,28.027738936937,-82.393450838828
+Arwa,locator_only,arwa_johns-creek-ga,"Johns Creek, GA",Johns Creek,GA,34.052415913776,-84.175132860497
+Arwa,locator_only,arwa_bolingbrook-illinois,"Bolingbrook, Illinois",Bolingbrook,IL,41.722928682236,-88.039385599136
+Arwa,locator_only,arwa_naperville-illinois,"Naperville, Illinois",Naperville,IL,,
+Arwa,locator_only,arwa_schaumburg-il,"Schaumburg, IL",Schaumburg,IL,42.024917511176,-88.142215301663
+Arwa,locator_only,arwa_brookline-ma,"Brookline, MA",Brookline,MA,42.341809767411,-71.121691081367
+Arwa,locator_only,arwa_addison-tx,"Addison, TX",Addison,TX,32.953290734329,-96.854573578777
+Arwa,locator_only,arwa_arlington-tx,"Arlington, TX",Arlington,TX,32.735495286635,-97.105824409506
+Arwa,locator_only,arwa_cedar-park-tx,"Cedar Park, TX",Cedar Park,TX,30.532046627762,-97.781417065202
+Arwa,locator_only,arwa_mckinney-tx,"McKinney, TX",McKinney,TX,,
+Arwa,locator_only,arwa_murphy-texas,"Murphy, Texas",Murphy,TX,33.013152098581,-96.61295411621
+Arwa,locator_only,arwa_richardson-texas,"Richardson, Texas",Richardson,TX,32.937631929394,-96.734357610981
+Arwa,locator_only,arwa_richmond-tx,"Richmond, TX",Richmond,TX,29.6489298741,-95.680207061404
+Arwa,locator_only,arwa_spring-tx,"Spring, TX",Spring,TX,,
+Haraz,both,haraz_ca_san-francisco-franklin,Haraz Coffee House,,CA,37.7881683,-122.423429
+Haraz,both,haraz_il_aurora,Haraz Coffee House,Aurora,IL,41.7754982,-88.2065302
+Haraz,both,haraz_il_orland-park,Haraz,Orland Park,IL,41.6512918,-87.8533875
+Haraz,both,haraz_il_schaumburg,Haraz Coffee House,Schaumburg,IL,42.0550176,-88.0458544
+Haraz,both,haraz_md_perry-hall,Haraz Coffee House,Perry Hall,MD,39.3836057,-76.4327878
+Haraz,both,haraz_md_burtonsville,Haraz Coffee House,,MD,39.1146773,-76.9315245
+Haraz,both,haraz_mn_minneapolis,Haraz Coffee House,,MN,44.9481943,-93.2878729
+Haraz,both,haraz_nc_charlotte-south,Haraz Coffee House,Charlotte,NC,35.1933311,-80.8731331
+Haraz,both,haraz_nc_charlotte-central,Haraz Coffee House,,NC,35.2210105,-80.8180088
+Haraz,both,haraz_nc_charlotte-u-e-park,Haraz Coffee House,,NC,35.3026004,-80.752763
+Haraz,both,haraz_nc_apex,Haraz Coffee,,NC,35.7359585,-78.8949165
+Haraz,both,haraz_nj_hoboken,Haraz Coffee House,Hoboken,NJ,40.7367899,-74.0297864
+Haraz,both,haraz_nj_new-brunswick,Haraz Coffee House,,NJ,40.4958958,-74.443952
+Haraz,both,haraz_pa_philadelphia-u-city,Haraz Coffee House,Philadelphia,PA,39.954566,-75.19236
+Haraz,both,haraz_tx_sugar-land,Haraz Coffee,,TX,29.5835207,-95.6487919
+Haraz,both,haraz_tx_irving,Haraz Coffee House,,TX,32.9414176,-96.9526954
+Haraz,both,haraz_tx_austin,Haraz Coffee House,,TX,30.2823268,-97.7434565
+Haraz,both,haraz_va_fairfax,Haraz Coffee House,,VA,38.8520825,-77.3255194
+Haraz,both,haraz_wi_milwaukee,Haraz Coffee House,Milwaukee,WI,43.0711579,-87.8877023
+Haraz,locator_only,haraz_ca_folsom,Haraz Coffee House Folsom,Folsom,CA,38.655109011128,-121.174719008248
+Haraz,locator_only,haraz_ca_fremont,Haraz Coffee House Fremont,Fremont,CA,37.519541357305,-121.990070865163
+Haraz,locator_only,haraz_ca_mountain-view,Haraz Coffee House Mountain View,Mountain View,CA,37.405277021535,-122.109282830104
+Haraz,locator_only,haraz_ca_pleasanton,Haraz Coffee House Pleasanton,Pleasanton,CA,37.650113027167,-121.880395012349
+Haraz,locator_only,haraz_ca_roseville,Haraz Coffee House Roseville,Roseville,CA,38.744441668018,-121.309040511887
+Haraz,locator_only,haraz_ca_san-francisco-kearny,Haraz Coffee House San Francisco (Kearny),San Francisco,CA,37.790537311219,-122.403911965635
+Haraz,locator_only,haraz_fl_sweetwater,Haraz Coffee House Sweetwater,Miami,FL,25.764800828579,-80.368751273349
+Haraz,locator_only,haraz_fl_orlando,Haraz Coffee House Orlando,Orlando,FL,28.567814902805,-81.207539242133
+Haraz,locator_only,haraz_fl_pembroke-pines,Haraz Coffee House Pembroke Pines,Pembroke Pines,FL,26.00781776704,-80.357583925546
+Haraz,locator_only,haraz_fl_wesley-chapel,Haraz Coffee House Wesley Chapel,Wesley Chapel,FL,28.193236805605,-82.353365131102
+Haraz,locator_only,haraz_fl_winter-park,Haraz Coffee House Winter Park,Winter Park,FL,28.606063104315,-81.368651967533
+Haraz,locator_only,haraz_ga_atlanta,Haraz Coffee House Atlanta,Atlanta,GA,33.779498518323,-84.38887960717
+Haraz,locator_only,haraz_il_gurnee,Haraz Coffee House Gurnee,Gurnee,IL,42.378350242492,-87.938687809285
+Haraz,locator_only,haraz_il_niles,Haraz Coffee House Niles,Niles,IL,42.040772988106,-87.801811591342
+Haraz,locator_only,haraz_il_roselle,Haraz Coffee House Roselle,Roselle,IL,41.968960185516,-88.112893620219
+Haraz,locator_only,haraz_il_skokie,Haraz Coffee House Skokie,Skokie,IL,42.01183264847,-87.718898176109
+Haraz,locator_only,haraz_mi_dearborn-13810,Haraz Coffee House Dearborn 13810,Dearborn,MI,42.321467333318,-83.178577338246
+Haraz,locator_only,haraz_mi_dearborn-22667,Haraz Coffee House Dearborn 22667,Dearborn,MI,42.303681963102,-83.254721249225
+Haraz,locator_only,haraz_mi_detroit,Haraz Coffee House Detroit,Detroit,MI,42.331042596493,-83.066812664263
+Haraz,locator_only,haraz_mi_east-lansing,Haraz Coffee House East Lansing,East Lansing,MI,42.733866630597,-84.478445276534
+Haraz,locator_only,haraz_mi_livonia,Haraz Coffee House Livonia,Livonia,MI,42.369067919992,-83.339883226638
+Haraz,locator_only,haraz_mi_warren,Haraz Coffee House Warren,Warren,MI,42.533527640298,-83.068405207699
+Haraz,locator_only,haraz_nc_charlotte-john-j-d,Haraz Coffee House Charlotte (John J D),Charlotte,NC,35.053140257452,-80.846525650857
+Haraz,locator_only,haraz_nc_concord,Haraz Coffee House Concord,Concord,NC,35.381825660415,-80.736118428228
+Haraz,locator_only,haraz_nc_greensboro,Haraz Coffee House Greensboro,High Point,NC,36.028116063193,-79.962345961467
+Haraz,locator_only,haraz_nc_raeford,Haraz Coffee House Raeford,Raeford,NC,35.031584982354,-79.115837583352
+Haraz,locator_only,haraz_nc_raleigh,Haraz Coffee House Raleigh,Raleigh,NC,35.784434660755,-78.691179089993
+Haraz,locator_only,haraz_nj_paterson,Haraz Coffee House Paterson,Paterson,NJ,40.889955533941,-74.152923032368
+Haraz,locator_only,haraz_ny_astoria-relocating,Haraz Coffee House Astoria - Relocating,Astoria,NY,40.766861839732,-73.912487954008
+Haraz,locator_only,haraz_ny_buffalo,Haraz Coffee House Buffalo,Buffalo,NY,42.910001271809,-78.877015137966
+Haraz,locator_only,haraz_ny_new-york,Haraz Coffee House New York,New York,NY,40.725298543409,-74.003615756151
+Haraz,locator_only,haraz_ny_syracuse,Haraz Coffee House Syracuse,Syracuse,NY,43.041651081801,-76.136068419559
+Haraz,locator_only,haraz_pa_flourtown,Haraz Coffee House Flourtown,Flourtown,PA,40.103798224904,-75.213162830331
+Haraz,locator_only,haraz_pa_philadelphia-w-girard,Haraz Coffee House Philadelphia (W Girard),Philadelphia,PA,39.968794853962,-75.135409706527
+Haraz,locator_only,haraz_sc_fort-mill,Haraz Coffee House Fort Mill,Fort Mill,SC,35.040255854867,-80.983519893375
+Haraz,locator_only,haraz_tn_nashville,Haraz Coffee House Nashville,Nashville,TN,36.175009337113,-86.756622305169
+Haraz,locator_only,haraz_tx_arlington,Haraz Coffee House Arlington,Arlington,TX,32.79727103781,-97.097687309083
+Haraz,locator_only,haraz_tx_college-station,Haraz Coffee House College Station,College Station,TX,30.6021443,-96.3019206
+Haraz,locator_only,haraz_tx_cypress,Haraz Coffee House Cypress,Cypress,TX,,
+Haraz,locator_only,haraz_tx_katy,Haraz Coffee House Katy,Katy,TX,29.767602203081,-95.840276548334
+Haraz,locator_only,haraz_tx_lewisville,Haraz Coffee House Lewisville,Lewisville,TX,33.059586445025,-96.900786741173
+Haraz,locator_only,haraz_tx_pearland,Haraz Coffee House Pearland,Pearland,TX,29.555858066102,-95.395270241782
+Haraz,locator_only,haraz_tx_pflugerville,Haraz Coffee House Pflugerville,Pflugerville,TX,30.432739305168,-97.653177569879
+Haraz,locator_only,haraz_tx_plano,Haraz Coffee House Plano,Plano,TX,33.019143272036,-96.687174458302
+Haraz,locator_only,haraz_tx_san-antonio-culebra,Haraz Coffee House San Antonio (Culebra),San Antonio,TX,29.495559716212,-98.708427886365
+Haraz,locator_only,haraz_tx_san-antonio-wurzbach,Haraz Coffee House San Antonio (Wurzbach),San Antonio,TX,29.518758921261,-98.574441879529
+Haraz,locator_only,haraz_va_ashburn,Haraz Coffee House Ashburn,Ashburn,VA,39.030133951768,-77.487116621715
+Haraz,locator_only,haraz_va_sterling,Haraz Coffee House Sterling,Sterling,VA,,
+Haraz,locator_only,haraz_wi_oak-creek,Haraz Coffee House Oak Creek,Oak Creek,WI,42.920820927352,-87.949672420659
+Haraz,osm_only,osm_node_14000553083,Haraz Coffee House,Erie,PA,42.1068915,-80.1339867
+Haraz,osm_only,osm_node_14354619601,Haraz Coffee,,VA,39.0126441,-77.3735243
+MOKAFE,both,mokafe_1022-main-st-nj,Mokafe,,NJ,40.893104,-74.1581988
+MOKAFE,both,mokafe_25-73-steinway-st-ny,Mokafé,,NY,40.7660721,-73.9130283
+MOKAFE,locator_only,mokafe_223-main-st-nj,"MOKAFÉ Fort Lee • Fort Lee, NJ",Fort Lee,NJ,40.851415897455,-73.971150789932
+MOKAFE,locator_only,mokafe_273-16th-st-nj,"MOKAFÉ • Jersey City, NJ",Jersey City,NJ,40.733297867079,-74.044298992091
+MOKAFE,locator_only,mokafe_600-harbor-blvd-nj,"MOKAFÉ • Weehawken, NJ",Weehawken,NJ,40.7600589,-74.0218974
+MOKAFE,locator_only,mokafe_799-manhattan-ave-ny,"MOKAFÉ Greenpoint • Brooklyn, NY",Brooklyn,NY,40.72785112065,-73.953195129034
+MOKAFE,locator_only,mokafe_1059-manhattan-ave-ny,"MOKAFÉ to Go #2 • Brooklyn, NY",Brooklyn,NY,40.734933252811,-73.955113485959
+MOKAFE,locator_only,mokafe_2138-caton-ave-ny,"MOKAFÉ to Go • Brooklyn, NY",Brooklyn,NY,40.652874618875,-73.959248614803
+MOKAFE,locator_only,mokafe_606-broadhollow-rd-ny,MOKAFÉ Long Island,Melville,NY,40.75916734602,-73.422386846333
+MOKAFE,locator_only,mokafe_687-8th-ave-ny,"MOKAFÉ • New York, NY",New York,NY,40.758195070618,-73.989173967054
+Moka & Co,both,moka_co_fremont,Moka & Co,,CA,37.5351794,-121.9640116
+Moka & Co,both,moka_co_chicago,Moka & Co,,IL,41.8780808,-87.6470664
+Moka & Co,both,moka_co_ann-arbor,Moka and Co,Ann Arbor,MI,42.2786216,-83.7484727
+Moka & Co,both,moka_co_fort-greene,Moka & Co,Brooklyn,NY,40.6871803,-73.9762521
+Moka & Co,both,moka_co_midwood,Moka&Co,Brooklyn,NY,40.6178298,-73.9596559
+Moka & Co,both,moka_co_manhattan-upper-west-side-broadway,Moka & Co,New York,NY,40.7924179,-73.9738051
+Moka & Co,both,moka_co_manhattan-midtown-34th-st,Moka & Co,New York,NY,40.7504317,-73.9897503
+Moka & Co,both,moka_co_astoria-queens-2,Moka & Co,,NY,40.7643272,-73.9148728
+Moka & Co,locator_only,moka_co_chandler,Chandler,Chandler,AZ,33.304672596747,-111.84245333779
+Moka & Co,locator_only,moka_co_mesa,Mesa,Mesa,AZ,33.382361367367,-111.739029195873
+Moka & Co,locator_only,moka_co_n-central-ave,N Central Ave,Phoenix,AZ,33.454774662188,-112.073756567373
+Moka & Co,locator_only,moka_co_paradise-valley,Paradise Valley,Phoenix,AZ,33.529349250788,-112.018695150544
+Moka & Co,locator_only,moka_co_livermore,Livermore Outlets,Livermore,CA,37.6977392,-121.8398095
+Moka & Co,locator_only,moka_co_stamford,Stamford,Stamford,CT,41.053132094584,-73.540827629906
+Moka & Co,locator_only,moka_co_main-street-paterson-2-2,Tampa Bay,Tampa,FL,28.07061140618,-82.5065134009
+Moka & Co,locator_only,moka_co_kansas-city,Kansas City,Mission,KS,39.021820638035,-94.663713987119
+Moka & Co,locator_only,moka_co_dearborn,Dearborn,Dearborn,MI,42.324092665801,-83.169160860442
+Moka & Co,locator_only,moka_co_detriot-downtown,Detriot Downtown,Detroit,MI,42.333730944349,-83.050078503062
+Moka & Co,locator_only,moka_co_detriot-wsu,Detroit WSU,Detroit,MI,42.356181426276,-83.071951993709
+Moka & Co,locator_only,moka_co_east-lansing,East Lansing,East Lansing,MI,42.771638423304,-84.483672232145
+Moka & Co,locator_only,moka_co_lansing-msu,Lansing MSU,East Lansing,MI,42.733507025373,-84.477096314951993
+Moka & Co,locator_only,moka_co_okemos,Lansing,Okemos,MI,42.718782727991,-84.409284146085
+Moka & Co,locator_only,moka_co_englewood,Englewood,Englewood,NJ,40.894772756558,-73.976488352191
+Moka & Co,locator_only,moka_co_main-street-paterson,Main Street Paterson,Paterson,NJ,40.915654990045,-74.1732388584
+Moka & Co,locator_only,moka_co_somerville,Somerville,Somerville,NJ,40.568257283708,-74.612239648613
+Moka & Co,locator_only,moka_co_bay-ridge,Bay Ridge,Brooklyn,NY,40.629448260302,-74.022732449929
+Moka & Co,locator_only,moka_co_cobble-hill,Cobble Hill,Brooklyn,NY,40.685370873094,-73.991299285697
+Moka & Co,locator_only,moka_co_cortelyou,Cortelyou,Brooklyn,NY,40.640863975135,-73.965061459636
+Moka & Co,locator_only,moka_co_greenpoint,Greenpoint,Brooklyn,NY,40.73436898024,-73.958254106875
+Moka & Co,locator_only,moka_co_forest-hills,Forest Hills,Forest Hills,NY,40.720540380888004,-73.845996008687
+Moka & Co,locator_only,moka_co_rochelle,New Rochelle,New Rochelle,NY,40.910867515857,-73.781345663118
+Moka & Co,locator_only,moka_co_lower-manhattan,Lower Manhattan,New York,NY,40.721758556103,-73.995643279828
+Moka & Co,locator_only,moka_co_staten-island-2,Staten Island,Staten Island,NY,40.573112942674,-74.114586105717
+Moka & Co,locator_only,moka_co_main-street-paterson-2,Dayton,Dayton,OH,39.630442575348,-84.192062649351
+Moka & Co,locator_only,moka_co_penn-square,Penn Square,Philadelphia,PA,39.95228832407,-75.162507260297
+Moka & Co,locator_only,moka_co_temple,Temple Philly,Philadelphia,PA,39.97355586597,-75.159056478839
+Moka & Co,locator_only,moka_co_providence,Providence,Providence,RI,41.828206759297,-71.400101839002
+Moka & Co,locator_only,moka_co_mansfield,Mansfield,Mansfield,TX,32.573692551203,-97.087538805561
+Moka & Co,locator_only,moka_co_dallas,Dallas,Prosper,TX,,
+Moka & Co,locator_only,moka_co_austin,Austin,Round Rock,TX,30.584627006622,-97.613314568214
+Moka & Co,locator_only,moka_co_settle,Seattle WA,Seattle,WA,47.660246665111,-122.314229138454
+Moka & Co,osm_only,osm_node_13329039603,Moka & Co.,,NY,40.5773975,-73.963227
+Qahwah House,both,qahwah_house_il-60077-9,Qahwah House,Skokie,IL,42.0125157,-87.7591573
+Qahwah House,both,qahwah_house_mi-31,Qahwah House Ann Arbor,Ann Arbor,MI,42.2835658,-83.7816138
+Qahwah House,both,qahwah_house_mi-48310-48,Qahwah House,Sterling Heights,MI,42.5525426,-83.0711797
+Qahwah House,both,qahwah_house_dearborn-2,Qahwah House,,MI,42.340017,-83.1768624
+Qahwah House,both,qahwah_house_nc-33,Qahwah House,Charlotte,NC,35.221132,-80.813188
+Qahwah House,both,qahwah_house_montclair-51,Qahwah House,Montclair,NJ,40.8145857,-74.2182105
+Qahwah House,both,qahwah_house_2237-31st-street-16,Qahwah House,Astoria,NY,40.7752137,-73.9115497
+Qahwah House,both,qahwah_house_2869-broadway-new-york-32,Qahwah House,New York,NY,40.8052243,-73.966289
+Qahwah House,both,qahwah_house_ny-10,Qahwah House,,NY,40.7304903,-74.0023243
+Qahwah House,locator_only,qahwah_house_lombard-3,Qahwah House Lombard,Lombard,IL,41.8603421,-88.00735750000001
+Qahwah House,locator_only,qahwah_house_mi-6,Qahwah House Canton Michigan,Canton,MI,42.3214577,-83.456445
+Qahwah House,locator_only,qahwah_house_dearborn-30,Qahwah House The Canteen,Dearborn,MI,42.3134048,-83.22601929999999
+Qahwah House,locator_only,qahwah_house_22000-michigan-ave-1,Qahwah House West Dearborn,Dearborn,MI,42.3064061,-83.2443486
+Qahwah House,locator_only,qahwah_house_mi-12,Qahwah House Dearborn Heights,Dearborn Heights,MI,42.32582559999999,-83.3035028
+Qahwah House,locator_only,qahwah_house_mi-49525-47,Qahwah House Grand Rapids,Grand Rapids,MI,43.0006791,-85.5909975
+Qahwah House,locator_only,qahwah_house_west-bloomfield-township-37,Qahwah House West Bloomfield,West Bloomfield Township,MI,42.52894999999999,-83.3782268
+Qahwah House,locator_only,qahwah_house_minneapolis-50,Qahwah House Minneapolis,Minneapolis,MN,45.0077526,-93.2470649
+Qahwah House,locator_only,qahwah_house_nj-07011-5,Qahwah House Clifton NJ,Clifton,NJ,40.8902542,-74.1498199
+Qahwah House,locator_only,qahwah_house_brooklyn-52,Qahwah House BayRidge,Brooklyn,NY,40.62274911687,-74.028449654533
+Qahwah House,locator_only,qahwah_house_brooklyn-4,Qahwah House Brooklyn New York,Brooklyn,NY,40.7185374,-73.95714699999999
+Qahwah House,locator_only,qahwah_house_ny-34,Qahwah House Long Island,Westbury,NY,40.7473222,-73.5933198
+Qahwah House,locator_only,qahwah_house_oh-8,Qahwah House Columbus,Columbus,OH,39.95660110000001,-82.9942688
+Qahwah House,locator_only,qahwah_house_north-olmsted-54,Qahwah House Cleveland,North Olmsted,OH,41.418957529995,-81.89282872158
+Qahwah House,locator_only,qahwah_house_tx-78641-55,Qahwah House Austin,Leander,TX,30.5490262,-97.7922342
+Qahwah House,locator_only,qahwah_house_tx-75070-29,Qahwah House McKinney,McKinney,TX,33.1274936,-96.7295163
+Qahwah House,locator_only,qahwah_house_tx-77479-11,Qahwah House Sugar Land,Sugar Land,TX,29.61263739999999,-95.64860180000001
+Qahwah House,locator_only,qahwah_house_wi-53154-23,Qahwah House Oak Creek,Oak Creek,WI,42.8995897,-87.9186138
+Qahwah House,osm_only,osm_node_14170579605,Qahwah House,Bridgeview,IL,41.7368012,-87.7998061
+Qahwah House,osm_only,osm_node_13341413301,Qahwah House Coffee - Fishers Indiana,,IN,39.9592747,-86.0128666
+Qahwah House,osm_only,osm_node_8399627320,Qahwah House,Latham,NY,42.7544504,-73.7730818
+Qamaria,both,qamaria_concord-ca,Qamaria Yemeni Coffee,Concord,CA,37.9734824,-122.0443136
+Qamaria,both,qamaria_folsom-ca,Qamaria Yemeni Coffee Co.,Folsom,CA,38.6580962,-121.1831813
+Qamaria,both,qamaria_fresno-ca,Qamaria Yemeni Coffee Co.,Fresno,CA,36.8327519,-119.9085112
+Qamaria,both,qamaria_tampa-fl,Qamaria Yemeni Coffee Co,,FL,28.0518537,-82.3928224
+Qamaria,both,qamaria_duluth-ga,Qamaria Yemeni Coffee,,GA,33.9757257,-84.1593327
+Qamaria,both,qamaria_bridgeview-il,Qamaria Yemeni Coffee,Bridgeview,IL,41.7320771,-87.7985783
+Qamaria,both,qamaria_chicago-il,Qamaria Yemeni Coffee,Chicago,IL,41.9674661,-87.7088374
+Qamaria,both,qamaria_aurora-il,Qamaria Yemeni Coffee Co.,,IL,41.7552488,-88.2081105
+Qamaria,both,qamaria_chicago-ridge-il,Qamaria,,IL,41.710064,-87.7800373
+Qamaria,both,qamaria_allen-park-mi,Qamaria Yemeni Coffee Co.,Allen Park,MI,42.2526714,-83.2165945
+Qamaria,both,qamaria_grand-blanc-mi,Qamaria Yemeni Coffee,Grand Blanc,MI,42.9280766,-83.6290144
+Qamaria,both,qamaria_troy-mi,Qamaria Yemeni Coffee Co.,Troy,MI,42.5967564,-83.1695301
+Qamaria,both,qamaria_commerce-charter-twp-mi,Qamaria Yemeni Coffee Co.,,MI,42.5967011,-83.4921551
+Qamaria,both,qamaria_blaine-mn,Qamaria Yemeni Coffee Co,,MN,45.1278482,-93.2344746
+Qamaria,both,qamaria_charlotte-nc,Qamaria Yemeni Coffee Co.,,NC,35.3110176,-80.7454622
+Qamaria,both,qamaria_latham-ny,Qamaria Yemeni Coffee Co.,Latham,NY,42.7484465,-73.7635452
+Qamaria,both,qamaria_dublin-oh,Qamaria Yemeni Coffee Co,Columbus,OH,40.0934312,-83.0923099
+Qamaria,both,qamaria_hilliard-oh,Qamaria Yemeni Coffee Co,,OH,40.0172845,-83.1590094
+Qamaria,both,qamaria_richmond-tx,Qamaria Yemeni Coffee Co.,Richmond,TX,29.6601805,-95.7161883
+Qamaria,both,qamaria_glen-allen-va,Qamaria Yemeni Coffee Co.,Glen Allen,VA,37.6404373,-77.5637419
+Qamaria,both,qamaria_redmond-wa,Qamaria Yemeni Coffee Co.,Redmond,WA,47.6650503,-122.1058595
+Qamaria,both,qamaria_greenfield-wi,Qamaria Yemeni Coffee,Greenfield,WI,42.9570741,-88.007547
+Qamaria,both,qamaria_madison-wi,Qamaria Coffee,,WI,43.0570066,-89.4989154
+Qamaria,both,qamaria_greenfield-wi,Qamaria,,WI,42.9571544,-88.0070431
+Qamaria,locator_only,qamaria_phoenix-az,"Phoenix, AZ",Phoenix,AZ,33.639287739425,-112.150404962317
+Qamaria,locator_only,qamaria_culver-city-ca,"Culver City, CA",Culver City,CA,34.033016443929,-118.37321422938
+Qamaria,locator_only,qamaria_fremont-ca,"Fremont, CA",Fremont,CA,37.490426491638,-121.950576589692
+Qamaria,locator_only,qamaria_fullerton-ca,"Fullerton, CA",Fullerton,CA,33.870417299627,-117.921398970741
+Qamaria,locator_only,qamaria_laguna-hills-ca,"Laguna Hills, CA",Laguna Hills,CA,33.602612406429,-117.69123107539
+Qamaria,locator_only,qamaria_pleasanton-ca,"Pleasanton, CA",Pleasanton,CA,37.6995948,-121.9034029
+Qamaria,locator_only,qamaria_rancho-cucamonga-ca,"Rancho, CA",Rancho Cucamonga,CA,34.106244709599,-117.527224977359
+Qamaria,locator_only,qamaria_riverside-ca,"Riverside, CA",Riverside,CA,33.975751249017,-117.337912493137
+Qamaria,locator_only,qamaria_aurora-co,"Aurora, CO",Aurora,CO,39.652952788443,-104.807815491157
+Qamaria,locator_only,qamaria_newark-de,"Newark, DE",Newark,DE,39.683150421532,-75.750970615212
+Qamaria,locator_only,qamaria_jacksonville-fl,"Jacksonville, FL",Jacksonville,FL,30.275670013036,-81.559218550917
+Qamaria,locator_only,qamaria_lombard-il,"Lombard, IL",Lombard,IL,41.860061650248,-88.015824622529
+Qamaria,locator_only,qamaria_leawood-ks,"Leawood, KS",Leawood,KS,38.886151634527,-94.629012042965
+Qamaria,locator_only,qamaria_columbia-md,"Columbia, MD",Columbia,MD,39.214470867469,-76.864878141048
+Qamaria,locator_only,qamaria_laurel-md,"Laurel, MD",Laurel,MD,39.084911781155,-76.880920942189
+Qamaria,locator_only,qamaria_canton-mi,"Canton, MI",Canton,MI,42.294606,-83.4470349
+Qamaria,locator_only,qamaria_dearborn-mi,"Dearborn, MI",Dearborn,MI,42.326671438992,-83.285202794932
+Qamaria,locator_only,qamaria_grosse-pointe-mi,"Grosse Pointe, MI",Grosse Pointe,MI,42.427674305371,-82.90966812401
+Qamaria,locator_only,qamaria_eden-prairie-mn,"Eden Prairie, MN",Eden Prairie,MN,44.851355757319,-93.42954547701
+Qamaria,locator_only,qamaria_rochester-mn,"Rochester, MN",Rochester,MN,44.008790894511,-92.442560213769
+Qamaria,locator_only,qamaria_st-paul-mn,"St. Paul, MN",St Paul,MN,45.025636118596,-93.100110076377
+Qamaria,locator_only,qamaria_durham-nc,"Durham, NC",Durham,NC,35.910704378509,-78.893052043854
+Qamaria,locator_only,qamaria_astoria-ny,"Astoria, NY",Astoria,NY,40.775749009827,-73.910258325485
+Qamaria,locator_only,qamaria_new-york-ny,"New York, NY",New York,NY,40.758158903886,-73.992743169595
+Qamaria,locator_only,qamaria_williamsville-ny,"Williamsville, NY",Williamsville,NY,42.961456200386,-78.752906885284
+Qamaria,locator_only,qamaria_lewis-center-oh,"Lewis Center, OH",Lewis Center,OH,40.152670854779,-82.996669253339
+Qamaria,locator_only,qamaria_mason-oh,"Cincinnati, OH",Mason,OH,39.337085280879,-84.346627973651
+Qamaria,locator_only,qamaria_houston-tx,"Houston, TX",Houston,TX,29.736506214963,-95.592753855417
+Qamaria,locator_only,qamaria_mansfield-tx,"Mansfield, TX",Mansfield,TX,32.608438493899,-97.11138648707
+Qamaria,locator_only,qamaria_plano-tx,"Plano, TX",Plano,TX,33.0868053,-96.8039878
+Qamaria,locator_only,qamaria_san-antonio-tx,"San Antonio, TX",San Antonio,TX,29.514705526138,-98.570787053699
+Qamaria,locator_only,qamaria_sterling-va,"Sterling, VA",Sterling,VA,39.024291864574,-77.390466367928
+Qamaria,locator_only,qamaria_vienna-va,"Vienna, VA",Vienna,VA,38.901062442244,-77.265742477093
+,locator_only,delah_berkeley-euclid-ave,Delah Coffee,Berkeley,CA,37.875895165094,-122.260271587486
+,locator_only,delah_dublin-amador-plaza-rd,Delah Coffee,Dublin,CA,37.703445580076,-121.926270684908
+,locator_only,delah_oakland-w-grand-ave,Delah Coffee,Oakland,CA,37.811677928001,-122.267156553832
+,locator_only,delah_san-diego-30th-st,Delah Coffee,San Diego,CA,32.749556551806,-117.130078834315
+,locator_only,delah_san-francisco-4th-st,Delah Coffee,San Francisco,CA,37.781060200881,-122.400054564518
+,locator_only,delah_san-francisco-sansome-st,Delah Coffee,San Francisco,CA,37.794592312188,-122.401364256157
+,locator_only,delah_naperville-il-route-59,Delah Coffee,Naperville,IL,41.789624889998,-88.205453106298
+,locator_only,audit_bilqis-coffee-bay-ridge-ny,Bilqis Coffee,Brooklyn,NY,40.625628695967,-74.024293539884

@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below. Any public use must also show the notice: Contains data from U.S. Yemeni Coffee Venues, (c) 2026 Mohamed Aljahmi, available under the ODbL."
+type: dataset
+title: "U.S. Yemeni Coffee Venues"
+version: "2026-12-04"
+date-released: "2026-12-04"
+authors:
+  - family-names: Aljahmi
+    given-names: Mohamed
+    affiliation: "Queens College, CUNY"
+license: ODbL-1.0
+repository-code: "https://github.com/Maljahmi/yemeni-coffee-map"
+url: "https://maljahmi.github.io/political-data/yemeni-coffee/"
+abstract: "An open dataset of 271 Yemeni coffee venues in 27 U.S. states, each with an address, a map point and an opening-date window with its source and confidence level."
+keywords: [Yemeni American, coffee, Arab American, dataset, OpenStreetMap]

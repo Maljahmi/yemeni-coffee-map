@@ -1,0 +1,28 @@
+column,type,required,description
+cafe_id,character,yes,"Stable ID: chain slug plus store slug, or osm_<type>_<id> for OpenStreetMap cafes"
+name,character,yes,"Store name as listed by the source; chain locators often list only a city string (for example Dallas for a store in Prosper, TX)"
+chain,character,no,"Chain name (Haraz, Qahwah House, Arwa, MOKAFÉ, Qamaria, Moka & Co); NA for independents and small multi-site groups"
+group_type,character,yes,"chain, small_multi_site_group (Delah Coffee, Sana'a Cafe, Heyma) or independent"
+venue_type,character,yes,"cafe, restaurant or unclear, from one rule: the source category decides (chain, own-site and capture listings are cafes; OpenStreetMap rows follow amenity then cuisine tags) and a Cafe or Coffee name on a restaurant-tagged venue is unclear. Restaurants and unclear restaurant-tagged rows live in data/clean/osm_yemeni_restaurants.csv, not in the cafe count"
+ownership_basis,character,yes,"Evidence that the venue is Yemeni: self_identified (its own page presents it as Yemeni coffee), osm_cuisine_tag (OpenStreetMap volunteers tagged Yemeni cuisine), name_signal (a Yemeni term in the name only) or not_documented. No row documents an owner"
+address,character,no,"Street address; NA for some OSM cafes that carry no address tag"
+city,character,no,"City; NA for some OSM cafes that carry no city tag (state is always present)"
+state,character,yes,Two-letter state code
+zip,character,no,Five-digit ZIP code
+lat,double,no,"Latitude, WGS84; empty for the stores no source could place (city, state and ZIP then locate the store)"
+lon,double,no,"Longitude, WGS84; empty when lat is empty"
+hours,character,no,"Opening hours in OSM opening_hours syntax; NA if not published or not parseable"
+hours_raw,character,no,"Hours text exactly as the source shows it; NA if not published"
+status,character,yes,"open, coming_soon or closed, as the source lists the store; closed means older Wayback captures list the store and the current locator does not"
+location_source,character,yes,"store_locator, store_locator_manual (hand-copied from the chain site), own_website (hand-copied from the cafe own website), news_story (hand-copied from a local news story found by the recall audit), wayback_capture (a closed store read from a cached Wayback capture) or osm"
+source_url,character,yes,Page or API the location came from
+fetched_at,datetime,yes,"UTC timestamp of the fetch that produced the row; for hand-copied own-website rows, the time the row was geocoded; for closed stores, the capture that last listed the store"
+last_confirmed,date,yes,"Date the source last listed the store (the date part of fetched_at)"
+opening_date,date,no,"Best point estimate of the opening date"
+date_lower,date,yes,Earliest plausible opening date
+date_upper,date,yes,Latest plausible opening date
+date_source,character,yes,"Semicolon-separated sources behind the date bounds (wayback, gdelt, chain_founding, ...)"
+date_confidence,character,yes,"high, medium or low"
+date_notes,character,no,"Notes on how the window was built, for example a flagged founding date or a dropped conflicting source"
+needs_verification,logical,yes,"TRUE when a reviewer flagged the row for a check that has not been done"
+verification_reason,character,no,"Why the row needs verification; empty when needs_verification is FALSE"

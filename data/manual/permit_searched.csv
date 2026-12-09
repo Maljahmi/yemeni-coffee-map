@@ -1,0 +1,10 @@
+cafe_id,portal,result
+osm_node_9834107264,NYC DOHMH inspections,"only HEMO at 6905 5 Avenue (CAMIS 50147701; first inspection 2024-08-13); the store's address is 6927 5th Avenue so the house number differs and no date was used"
+osm_node_10822653418,NYC DOHMH inspections,"ASAL YEMEN at 7616 5 Avenue (CAMIS 50106434; first pre-permit 2025-07-28); the store has no address so the match rests on the name alone and no date was used"
+mokafe_2138-caton-ave-ny,NYC DOHMH inspections,"no MOKAFE record at 2138 Caton Avenue"
+osm_node_8399620911,NYS DOH inspections,"no Shibam record"
+osm_node_8264940955,NYS DOH inspections,"no Mokha record"
+qahwah_house_ny-34,NYS DOH inspections,"no Qahwah House record in Nassau County"
+osm_node_3363641820,Louisville Metro inspections,"no record by name or by address 970 Baxter"
+osm_node_13950958443,SF registered business locations,"several Sana'a Cafe registrations (27 Drumm St, 199 New Montgomery St, 689 Townsend St, 388 Market St); the store has no address so none was matched"
+osm_node_10859142502,SF registered business locations,"same as the other Sana'a Cafe without an address"

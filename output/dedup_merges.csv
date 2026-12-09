@@ -1,0 +1,2 @@
+merge_id,kept_id,dropped_id,rule,reason,distance_m,name_sim,kept_name,dropped_name,kept_source,dropped_source,fields_filled,date_note
+1,haraz_va_sterling,osm_node_14354619601,3b_no_coordinates_same_street,"same chain and state, one row has no coordinates, same street address (21800 towncenter plz)",,,Haraz Coffee House Sterling,Haraz Coffee,store_locator,osm,lat;lon,

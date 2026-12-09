@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Yemeni Coffee Map · Mohamed Aljahmi</title>
+<meta name="description" content="A map of branded and online-listed Yemeni coffee venues in the United States and a draft forecast of which metro area gets its first chain cafe next. Preliminary results, not peer reviewed.">
+<meta name="theme-color" content="#1B2440">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Karla:wght@400;500;600;700&display=swap">
+<style>
+/* The Yemeni Coffee Map: the main-site version of the page.
+   Same reading layout and palette as the other Political data project pages (navy, warm paper, marigold).
+   site/make_site_page.R fills the double-brace placeholders in site/template/index.html and writes this file; don't edit it by hand. */
+:root {
+  color-scheme: light;
+  --bg: #F6F4EF; --surface: #ffffff; --ink: #191C27; --ink-2: #3F4352; --muted: #575B68;
+  --rule: #DFDBD2; --grid: #ECE8DF; --shade: #F3EEE2; --link: #9C4A12;
+  --navy: #1B2440; --gold: #D38A1F; --gold-soft: #F2D9AE;
+  --base: #B8700A; --logit: #1B2440; --trees: #2F5BC4; --pop: #7A7F8E;
+  --map-out: #DCD7CB; --map-edge: #191C27;
+  --seq-1: #D9DEEB; --seq-2: #AAB5D0; --seq-3: #7183AD; --seq-4: #43558A; --seq-5: #1B2440;
+  --card-shadow: 0 1px 2px rgba(40, 30, 20, .06), 0 14px 32px -20px rgba(40, 30, 20, .3);
+  --f-display: "Young Serif", Georgia, serif;
+  --f-body: "Karla", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background: var(--bg); color: var(--ink); font: 17px/1.62 var(--f-body); margin: 0;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: var(--link); }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* ---------- reading layout ---------- */
+.page { max-width: 62rem; margin: 0 auto; display: grid; gap: 48px; padding: 8px 0 24px; }
+.page > *, .page section > * { min-width: 0; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; font-weight: 400; }
+h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); line-height: 1.05; }
+h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.2; }
+h3 { font: 700 1.1rem/1.35 var(--f-body); letter-spacing: 0; }
+p { margin: 0; }
+.eyebrow { font: 700 0.75rem/1.3 var(--f-body); text-transform: uppercase; letter-spacing: 0.1em; color: #8A540A; }
+header { display: grid; gap: 18px; }
+.lede { font-size: 1.2rem; line-height: 1.5; max-width: 42rem; }
+.picks { font-size: 1.02rem; line-height: 1.55; max-width: 42rem; margin: 0.9rem 0 1.1rem; }
+.status { font-size: 0.9rem; line-height: 1.5; color: var(--ink-2); max-width: 42rem; border-left: 3px solid var(--gold); padding-left: 12px; }
+.status b { color: var(--ink); font-weight: 600; }
+.jump { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--rule); font: 600 0.9rem/1.5 var(--f-body); display: flex; flex-wrap: wrap; gap: 0 20px; }
+[id] { scroll-margin-top: 56px; }
+.jump a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
+
+section.level2 { display: grid; gap: 14px; border-top: 1px solid var(--rule); padding-top: 28px; scroll-margin-top: 16px; }
+section > p, section > ul, section > ol, .prose { max-width: 42rem; }
+section ul, section ol { margin: 0; padding-left: 20px; display: grid; gap: 8px; }
+.small { font-size: 0.88rem; line-height: 1.55; color: var(--muted); max-width: 46rem; }
+
+/* ---------- headline numbers ---------- */
+.dp-stats {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 52rem; margin-top: 10px;
+  background: var(--surface); border-radius: 16px; box-shadow: var(--card-shadow); overflow: hidden;
+}
+.dp-stats-head { grid-column: 1 / -1; padding: 14px 22px 0; font-weight: 700; }
+.dp-stat { padding: 14px 22px 18px; }
+.dp-stat + .dp-stat { border-left: 1px solid var(--grid); }
+.dp-stat-n { display: block; font: 700 2.6rem/1.05 var(--f-body); color: var(--navy); font-variant-numeric: lining-nums; }
+.dp-stat-l { display: block; font-size: 0.92rem; line-height: 1.4; color: var(--ink-2); margin-top: 8px; }
+.dp-stats-foot { grid-column: 1 / -1; border-top: 1px solid var(--grid); padding: 12px 22px 14px; font-size: 0.82rem; line-height: 1.5; color: var(--muted); }
+
+/* ---------- terms ---------- */
+.terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 10px; margin: 6px 0 0; max-width: 56rem; }
+.terms > div { background: var(--surface); border-radius: 12px; box-shadow: var(--card-shadow); padding: 12px 16px 13px; }
+.terms dt { font-weight: 700; font-size: 0.95rem; }
+.terms dd { margin: 2px 0 0; font-size: 0.9rem; line-height: 1.5; color: var(--ink-2); }
+
+/* ---------- figures ---------- */
+figure.yc-fig { margin: 0; background: var(--surface); border-radius: 16px; box-shadow: var(--card-shadow); padding: 16px clamp(12px, 2.4vw, 22px) 14px; display: grid; gap: 10px; min-width: 0; }
+.yc-cap { font: 700 0.95rem/1.35 var(--f-body); margin: 0; }
+.yc-cap small { display: block; font-weight: 400; font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+.yc-plot { position: relative; min-width: 0; }
+.yc-plot svg { display: block; width: 100%; height: auto; overflow: visible; }
+.yc-note { font-size: 0.82rem; line-height: 1.5; color: var(--muted); margin: 0; max-width: 52rem; }
+.yc-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 0.84rem; color: var(--ink-2); }
+.yc-key > span { display: inline-flex; align-items: center; gap: 6px; }
+.yc-key svg { width: 15px; height: 15px; overflow: visible; flex: none; }
+.yc-key svg.line { width: 24px; }
+.yc-callout { max-width: 46rem; background: var(--shade); border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; padding: 10px 14px; font-size: 0.93rem; line-height: 1.5; }
+.yc-callout b { font-weight: 700; }
+
+/* ---------- controls ---------- */
+.mm-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 24px; }
+.mm-group { display: flex; flex-wrap: wrap; gap: 6px; }
+.mm-btn {
+  font: 500 0.9rem/1 var(--f-body); border: 1.5px solid #80838F; background: var(--surface); color: var(--ink);
+  border-radius: 10px; padding: 9px 12px; cursor: pointer; transition: border-color .15s ease, background-color .15s ease; min-height: 38px;
+}
+.mm-btn:hover { border-color: var(--muted); }
+.mm-glbl { align-self: center; font-size: 0.85rem; color: var(--muted); }
+.mm-map { overflow: hidden; }
+.mm-map svg { cursor: grab; overflow: hidden; display: block; }
+.mm-map svg:active { cursor: grabbing; }
+.yc-state { vector-effect: non-scaling-stroke; }
+.mm-btn[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: var(--surface); }
+
+/* ---------- map ---------- */
+.mm-body { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 18px; align-items: center; }
+.yc-defs { max-width: 44rem; }
+.yc-state { fill: var(--map-out); stroke: var(--surface); stroke-width: .8; }
+.yc-pt .sym { stroke-width: 1.5; }
+.yc-pt.open .sym { fill: var(--navy); stroke: var(--surface); }
+.yc-pt.coming_soon .sym { fill: var(--surface); stroke: var(--navy); stroke-width: 2; }
+.yc-pt.closed .sym { fill: var(--surface); stroke: var(--muted); stroke-width: 1.6; stroke-dasharray: 2.5 2; }
+.yc-pt.is-hover .sym { stroke: var(--gold); stroke-width: 3; }
+.yc-metro .sym { fill: var(--gold); stroke: var(--ink); stroke-width: 1.5; }
+.yc-metro text { font: 700 10px var(--f-body); fill: var(--ink); }
+.key-lbl { font-weight: 700; color: var(--ink); }
+.key-lbl:not(:first-child) { margin-left: 8px; }
+.mm-bar.sep { border-top: 1px solid var(--grid); padding-top: 8px; margin-top: 2px; }
+.chip { font: 700 12px var(--f-body); fill: var(--link); }
+.yc-hit { fill: transparent; cursor: pointer; }
+.mm-left { min-width: 0; }
+.yc-mapstatus { margin: 6px 0 0; color: var(--muted); }
+.kgrp > span { display: inline-flex; align-items: center; gap: 6px; }
+.kgrp { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.draft-note { font: 700 12px var(--f-body); fill: #8A540A; paint-order: stroke; stroke: var(--surface); stroke-width: 4px; }
+.mm-panel { background: var(--shade); border-radius: 12px; padding: 14px 16px; font-size: 0.9rem; line-height: 1.5; }
+.mm-panel h3 { font-size: 0.95rem; margin: 0 0 6px; }
+.mm-bars { display: grid; gap: 6px; margin: 4px 0 10px; }
+.mm-bar { display: grid; grid-template-columns: 8.6rem 1fr 2.2rem; align-items: center; gap: 8px; font-size: 0.85rem; }
+.mm-bar-track { height: 0.75rem; background: var(--grid); border-radius: 3px; overflow: hidden; }
+.mm-bar-fill { display: block; height: 100%; background: var(--navy); }
+.mm-bar.pool .mm-bar-fill { background: var(--seq-3); }
+.mm-bar-val { text-align: right; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.mm-source { font-size: 0.85rem; color: var(--muted); margin: 0; }
+.mm-tip {
+  position: absolute; pointer-events: none; z-index: 5; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 8px 18px -8px rgba(25, 28, 39, .4);
+  padding: 7px 10px; font-size: 0.85rem; line-height: 1.4; max-width: 17rem;
+}
+.mm-tip strong { display: block; font-size: 0.92rem; }
+.mm-tip span { display: block; color: var(--ink-2); }
+.ma-widget-error { padding: 24px; color: var(--muted); margin: 0; }
+
+/* ---------- chart text and lines (SVG) ---------- */
+.ax-grid { stroke: var(--grid); stroke-width: 1; }
+.ax-line { stroke: var(--muted); stroke-width: 1; }
+.ax-ref { stroke: #7C808D; stroke-width: 1.5; }
+.ax-tick { font: 400 12px var(--f-body); fill: var(--muted); font-variant-numeric: tabular-nums; }
+.ax-title { font: 600 12px var(--f-body); fill: var(--ink-2); }
+.row-lbl { font: 400 13px var(--f-body); fill: var(--ink); }
+.row-lbl.sub { fill: var(--muted); font-size: 12px; }
+.row-lbl.grp { font-weight: 700; fill: var(--ink-2); }
+.row-lbl.grp, .row-lbl.val { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.panel-t { font: 700 13px var(--f-body); fill: var(--ink); }
+.band { fill: var(--gold-soft); opacity: .55; }
+.whisk { stroke-width: 2; stroke-linecap: round; }
+.dot { stroke: var(--surface); stroke-width: 2; }
+.dot.hollow { stroke: var(--logit); stroke-width: 2.4; }
+.hit { fill: transparent; cursor: default; }
+.is-hover .dot { stroke: var(--gold); }
+.train { fill: var(--seq-2); }
+.test { fill: var(--gold); }
+.cell-line { stroke: var(--surface); stroke-width: 2; }
+
+/* ---------- tables ---------- */
+.table-responsive { overflow-x: auto; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); max-width: 60rem; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; line-height: 1.45; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--grid); }
+tbody tr:last-child > * { border-bottom: 0; }
+thead th { font-size: 0.78rem; color: var(--ink-2); font-weight: 600; vertical-align: bottom; }
+caption { caption-side: bottom; text-align: left; font-size: 0.82rem; color: var(--muted); padding: 10px 12px; border-top: 1px solid var(--grid); }
+.dp-table td { text-align: right; white-space: nowrap; }
+.dp-table td.notes { text-align: left; white-space: normal; }
+.dp-table thead th { text-align: right; }
+.dp-table thead th:first-child { text-align: left; }
+.dp-forecast thead th:nth-child(2) { text-align: left; }
+.dp-forecast thead th:first-child, .dp-forecast td:first-child { text-align: center; }
+.dp-table th[scope="row"] { font-weight: 600; }
+.dp-forecast th[scope="row"] { white-space: normal; min-width: 13rem; }
+.dp-forecast thead th:last-child { text-align: left; }
+.dp-range { color: var(--muted); font-size: 0.85em; }
+.tag { display: inline-block; font: 700 0.75rem/1.25 var(--f-body); letter-spacing: .02em; border-radius: 4px; padding: 3px 7px; margin: 1px 4px 1px 0; background: var(--grid); color: var(--ink-2); }
+.tags { display: block; margin-top: 4px; font-weight: 400; }
+.yc-scrollhint { display: none; }
+.yc-count { max-width: none; font-size: 0.95rem; }
+.yc-count b { font-weight: 700; }
+.table-responsive:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.tag-soon { background: var(--gold-soft); color: var(--ink); }
+.ct { color: var(--link); font-weight: 700; margin-left: 2px; }
+details.more > summary { padding: 10px 0; cursor: pointer; font-weight: 600; color: var(--link); width: fit-content; }
+details.more > summary:hover { text-decoration: underline; }
+details.more[open] > summary { margin-bottom: 12px; }
+details.more { max-width: 60rem; }
+.yc-math math[display="block"] { display: block; overflow-x: auto; overflow-y: hidden; padding: 6px 0 10px; font-size: 1.05rem; }
+.yc-math math { font-size: 1.02em; }
+.yc-math ul { padding-left: 1.2rem; }
+.yc-math li { margin: 4px 0; }
+.yc-math ul { overflow-x: auto; overflow-y: hidden; }
+
+/* ---------- limits, links, credit ---------- */
+section.dp-limits { background: var(--shade); border: 0; border-radius: 16px; padding: 24px clamp(16px, 3vw, 28px) 26px; }
+section.dp-limits > ul { max-width: 46rem; }
+.yc-credit { max-width: 46rem; font-size: 0.86rem; line-height: 1.55; color: var(--ink-2); background: var(--shade); border-radius: 10px; padding: 12px 16px; display: grid; gap: 8px; }
+.yc-soonbox { max-width: 46rem; border: 1.5px dashed var(--rule); border-radius: 12px; padding: 16px 18px; background: var(--surface); }
+
+/* ---------- model cards ---------- */
+.mcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 12px; max-width: 62rem; }
+.mcard { background: var(--surface); border-radius: 14px; box-shadow: var(--card-shadow); padding: 14px 16px 15px; display: grid; gap: 9px; align-content: start; font-size: 0.92rem; line-height: 1.5; min-width: 0; }
+.mcard > p { margin: 0; }
+.mcard h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-size: 1rem; }
+.mk { width: 16px; height: 16px; flex: none; overflow: visible; }
+.mk.m-base { fill: var(--base); }
+.mk.m-pop { fill: var(--pop); }
+.mk.m-logit { fill: var(--logit); }
+.mk.m-trees { fill: var(--trees); }
+.mk.m-year { fill: var(--surface); stroke: var(--logit); stroke-width: 2; }
+.mtag { font: 700 0.7rem/1.2 var(--f-body); font-style: normal; text-transform: uppercase; letter-spacing: .06em; color: #6D4108; background: var(--gold-soft); border-radius: 4px; padding: 3px 6px; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.chips li { font-size: 0.8rem; line-height: 1.3; background: var(--shade); border: 1px solid var(--rule); border-radius: 999px; padding: 3px 10px; color: var(--ink-2); }
+.mres { border-top: 1px solid var(--grid); padding-top: 8px; font-size: 0.88rem; }
+
+/* ---------- download block, details text, limits ---------- */
+.dl-block { background: var(--surface); border-radius: 16px; box-shadow: var(--card-shadow); border-left: 4px solid var(--gold); padding: 18px clamp(14px, 2.6vw, 24px) 12px; display: grid; gap: 10px; max-width: 46rem; }
+.dl-block > * { min-width: 0; }
+.dl-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.dl-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px; background: var(--navy); color: #fff; border: 2px solid var(--navy); font-weight: 600; text-decoration: none; }
+.dl-btn:hover { background: #2B3760; }
+.dl-btn.alt { background: var(--surface); color: var(--navy); }
+.dl-btn.alt:hover { background: var(--shade); }
+.prose-block { display: grid; gap: 12px; max-width: 42rem; }
+.prose-block > .yc-fig, .prose-block > .table-responsive { max-width: 60rem; }
+.prose-block h3 { margin-top: 6px; }
+.mm-panel h3 + .mm-bars + h3 { margin-top: 14px; }
+.limits-list > li { padding-left: 2px; }
+.limits-list details.more { margin-top: 0; }
+.limits-list details.more > summary { padding: 6px 0; }
+.limits-list details.more > p { color: var(--ink-2); font-size: 0.93rem; line-height: 1.55; }
+code { font: 0.85em ui-monospace, Consolas, monospace; background: var(--shade); border-radius: 4px; padding: 1px 4px; }
+.yc-soonbox { font-size: 0.95rem; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 900px) { .mm-body { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  .mm-btn { min-height: 44px; }
+  .yc-scrollhint { display: block; }
+  .dp-stats { grid-template-columns: minmax(0, 1fr); }
+  .dp-stat + .dp-stat { border-left: 0; border-top: 1px solid var(--grid); }
+}
+@media (max-width: 520px) { body { font-size: 16px; } .mm-bar { grid-template-columns: 7rem 1fr 2rem; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<main class="page" id="main">
+  <header>
+    <p class="eyebrow">Yemeni coffee, part 1 · Draft for review</p>
+    <h1>The Yemeni Coffee Map</h1>
+    <p class="lede">Neither of my two main models beat a plain ranking of metro areas by Other Arab ancestry (the Census category that includes Yemeni Americans) at forecasting where a Yemeni coffee chain opens its first cafe next.</p>
+    <p class="picks">{{picks_sentence}}</p>
+    <p class="status"><b>Draft for review, not published or peer reviewed.</b> Copied from the research project on {{copied}}. Read <a href="#limits">What limits this</a> before using any number.</p>
+    <div class="dp-stats">
+      <div class="dp-stats-head"><p>What the test shows, in three numbers</p></div>
+      <div class="dp-stat"><p><span class="dp-stat-n">{{n_all}}</span> <span class="dp-stat-l">Yemeni coffee venues in {{n_states}} states, in an open dataset anyone can download (<a href="#download">get it</a>)</span></p></div>
+      <div class="dp-stat"><p><span class="dp-stat-n">No gain</span> <span class="dp-stat-l">over a plain ranking by Arab ancestry: neither model picked more of the metro areas that got a first chain cafe (<a href="#models">see the test</a>)</span></p></div>
+      <div class="dp-stat"><p><span class="dp-stat-n">Top {{k}}</span> <span class="dp-stat-l">metro areas in a draft ranking for {{fy}}, a list of likely candidates rather than a prediction (<a href="#forecast">see the list</a>)</span></p></div>
+    </div>
+    <nav class="jump" aria-label="On this page"><a href="#download">Download</a><a href="#dataset">Dataset</a><a href="#models">Models</a><a href="#forecast">Draft top {{k}}</a><a href="#yc-d-math">Math</a><a href="#limits">Limits</a><a href="#data">Data and code</a></nav>
+  </header>
+
+  <section id="dataset" class="level2">
+    <h2>The dataset: what it shows</h2>
+    <p>The dataset lists {{n_all}} venues in {{n_states}} states that present as Yemeni and lead with coffee, tea or pastries: {{n_chain}} chain stores ({{n_chains}} chains) and {{n_other}} independents or small groups. It is a minimum count, not a picture of Yemeni community life.</p>
+    <div id="yc-map" class="ma-widget" data-label="Map of {{n_map}} Yemeni coffee venues in the United States">
+      <div class="mm-controls">
+        <div class="mm-group" role="group" aria-label="Venue type">
+          <button type="button" class="mm-btn" aria-pressed="true" data-key="g" data-val="chain">Chain stores</button>
+          <button type="button" class="mm-btn" aria-pressed="true" data-key="g" data-val="other">Independents and small groups</button>
+        </div>
+        <div class="mm-group" role="group" aria-label="Status">
+          <button type="button" class="mm-btn" aria-pressed="true" data-key="st" data-val="open">Open</button>
+          <button type="button" class="mm-btn" aria-pressed="true" data-key="st" data-val="coming_soon">Coming soon</button>
+          <button type="button" class="mm-btn" aria-pressed="false" data-key="st" data-val="closed">Closed</button>
+        </div>
+        <div class="mm-group" role="group" aria-label="Draft forecast layer">
+          <button type="button" class="mm-btn" aria-pressed="false" data-key="fc" data-val="top">Show draft top {{k}} metro areas</button>
+        </div>
+        <div class="mm-group" role="group" aria-label="Zoom the map">
+          <button type="button" class="mm-btn mm-zoom" data-zoom="in" aria-label="Zoom in">+</button>
+          <button type="button" class="mm-btn mm-zoom" data-zoom="out" aria-label="Zoom out">&minus;</button>
+          <button type="button" class="mm-btn mm-zoom" data-zoom="reset">Whole country</button>
+        </div>
+        <div class="mm-group" role="group" aria-label="Jump to a cluster">
+          <span class="mm-glbl">Jump to</span>
+          <button type="button" class="mm-btn mm-zoom" data-zoom="-73.95,40.7,22">New York</button>
+          <button type="button" class="mm-btn mm-zoom" data-zoom="-83.2,42.35,10">Detroit</button>
+          <button type="button" class="mm-btn mm-zoom" data-zoom="-87.85,41.85,9">Chicago</button>
+          <button type="button" class="mm-btn mm-zoom" data-zoom="-96.9,32.85,9">Dallas</button>
+          <button type="button" class="mm-btn mm-zoom" data-zoom="-122.15,37.65,9">Bay Area</button>
+          <button type="button" class="mm-btn mm-zoom" data-zoom="-118.05,33.95,8">Los Angeles</button>
+        </div>
+      </div>
+      <p class="small yc-mapstatus" role="status" aria-live="polite" id="yc-map-status"></p>
+      <figure class="yc-fig">
+        <figcaption class="yc-cap">Where the venues are, as of {{last_month}}<small>Each symbol is one venue; point at or tap it for its name. Zoom with the buttons, Ctrl + scroll or a two-finger pinch, and drag to move around. The bars on the right count every venue and ignore the filters.</small></figcaption>
+        <div class="mm-body">
+          <div class="mm-left">
+            <div class="yc-plot mm-map" role="img" aria-label="Map of {{n_map}} Yemeni coffee venues in the United States. The venue list and the state table under the download block give the same rows."></div>
+            <div class="yc-key" id="yc-map-key"></div>
+          </div>
+          <div class="mm-panel"><h3>By chain</h3><div class="mm-bars" id="mm-chain"></div><h3>By state</h3><div class="mm-bars" id="mm-state"></div>
+            <p class="mm-source">{{n_open}} open, {{n_soon}} coming soon, {{n_closed}} closed; {{n_nopt}} have no map point. The panel ignores the filters.</p></div>
+        </div>
+        <p class="yc-note">State outlines: Census Bureau. Venue locations from OpenStreetMap are &copy; OpenStreetMap contributors (ODbL). No outside map tiles.</p>
+      </figure>
+      <noscript><p class="ma-widget-error">The map needs JavaScript. The venue list below has the same rows.</p></noscript>
+    </div>
+    <div class="dl-block" id="download">
+      <h3>Download the dataset</h3>
+      <p>One row per venue, with its opening-date window, source and confidence. The data card covers how venues were found and what is left out.</p>
+      <p class="dl-btns"><a class="dl-btn" href="yemeni-coffee-venues.csv" download>Venue list, CSV ({{n_all}} rows)</a><a class="dl-btn alt" href="DATACARD.md">Data card ({{dc_version}})</a><a class="dl-btn alt" href="yemeni-coffee-codebook.pdf" download>Codebook, PDF</a><a class="dl-btn alt" href="yemeni-coffee-methodology.pdf" download>Methodology, PDF</a></p>
+      <p class="small">License: the venue list is released under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL) 1.0</a>. Anyone may reuse it, provided any public use shows the notice &ldquo;Contains data from U.S. Yemeni Coffee Venues, &copy; 2026 Mohamed Aljahmi, available under the ODbL,&rdquo; and a database built from it stays open under the same license. Source and issues: <a href="https://github.com/Maljahmi/yemeni-coffee-map">github.com/Maljahmi/yemeni-coffee-map</a>. Some rows come from OpenStreetMap (&copy; OpenStreetMap contributors), whose credit any reuse must keep.</p>
+      <p class="small">This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.</p>
+      <p class="small">Plain-text versions: <a href="CODEBOOK.md">codebook</a> and <a href="METHODOLOGY.md">methodology</a>.</p>
+      <details class="more" id="yc-t-dict"><summary>Column dictionary</summary><p class="small">The file leaves out two internal review columns, <code>needs_verification</code> and <code>verification_reason</code>, which the data card lists for the full file.</p>{{t_dict}}</details>
+    </div>
+    <details class="more" id="yc-t-venues"><summary>Venue list, the text version of the map ({{n_all}} venues)</summary>{{t_venues}}</details>
+    <details class="more" id="yc-t-states"><summary>Venues by state ({{n_states}} states)</summary>{{t_states}}</details>
+  </section>
+
+  <section id="models" class="level2">
+    <h2>The models: what they do</h2>
+    <p>Each year, every metro area with no chain Yemeni cafe gets a score for how likely its first chain cafe is. The test is simple: take each year's {{k}} highest-scoring metro areas and count how many really got a first chain cafe that year. A model is worth using only if its top {{k}} catches more first cafes than the top {{k}} metro areas by Other Arab ancestry, a ranking anyone could make from one census table.</p>
+    <div class="mcards">{{model_cards}}</div>
+    <figure class="yc-fig">
+      <figcaption class="yc-cap">Neither model's top {{k}} caught more first cafes than the ancestry ranking<small>How to read: each bar is how many of a method's top {{k}} metro areas got a first chain cafe, averaged over the test years, and the black line is its 95% interval. The dashed line is the best any ranking could do, because some years had fewer than {{k}} first cafes. Bars of about the same length, with overlapping lines, mean the models found nothing beyond ancestry.</small></figcaption>
+      <div class="yc-plot" data-chart="hits" role="img" aria-label="Bar chart. All test years, 2021 to 2026: the ancestry ranking's top 20 caught 4.2 first cafes per year, the hazard logit 4.0 and the boosted trees 3.7, with overlapping intervals. Newest years only, 2024 to 2026: 6.3, 6.3 and 6.0. The tables in the details below have the numbers."></div>
+    </figure>
+    <figure class="yc-fig">
+      <figcaption class="yc-cap">Each model is retrained four times and tested only on later years<small>Each row trains the models on the light years and tests them on the gold years, so no test ever uses data from its own future. &ldquo;All test years&rdquo; uses every gold block ({{events_all}} first cafes) and &ldquo;newest years only&rdquo; uses the last row ({{events_oot}}).</small></figcaption>
+      <div class="yc-plot" data-chart="backtest" role="img" aria-label="Diagram of the rolling backtest. The models are retrained four times, through 2020, 2021, 2022 and 2023, and each training is tested on the following years: 2021, 2022, 2023, and 2024 to 2026. The pooled backtest uses all four test blocks and the out-of-time check uses the last row."></div>
+    </figure>
+    
+    <details class="more" id="yc-d-gaps"><summary>Two more scores (AUC and Brier) and all 12 comparisons with the ancestry ranking</summary>
+      <div class="prose-block">
+        <p class="yc-defs"><b>AUC</b> (higher is better) is the chance that a metro area that got a first cafe was ranked above one that did not: 0.5 is a coin flip and 1 is a perfect ranking. The <b>Brier score</b> (lower is better) is the average miss of the predicted chances. Precision at {{k}}, the score in the chart above, is the share of each year's top {{k}} that got a first cafe, so 0.2 is 4 in {{k}}.</p>
+        <h3 id="gaps-main">The 12 headline comparisons</h3>
+        <figure class="yc-fig">
+      <figcaption class="yc-cap">{{gaps_title}}<small>How to read: each dot is a model's score minus the ancestry baseline's (for the Brier score, the baseline's minus the model's, since lower is better), and each line is a 95% interval. Right of zero beats the baseline and left of zero falls behind it; a line that crosses zero is inconclusive, not proof of equality.</small></figcaption>
+      <div class="yc-plot" data-chart="gaps" data-set="main" role="img" aria-label="Gap to the baseline for the hazard logit and the boosted trees on three measures in two test periods, with 95% intervals. {{zero_aria}} The tables in the details below have the numbers."></div>
+      <div class="yc-key" data-key="models-main"></div>
+    </figure>
+        {{near_sentence}}
+      </div>
+    </details>
+    <details class="more" id="yc-d-imp"><summary>What the models lean on</summary>
+      <div class="prose-block">
+        <figure class="yc-fig">
+      <figcaption class="yc-cap">{{imp_title}}<small>How to read: in the left panel a dot right of zero means the input raises the score, and each input should be compared with zero, not with the others, since the inputs differ in scale. In the right panel a dot farther right means the input moves the scores more. Lines span the middle 95% of {{n_draws}} redraws of the uncertain opening dates.</small></figcaption>
+      <div class="yc-plot" data-chart="importance" role="img" aria-label="Two panels of the five inputs. Left, the hazard logit's weights: only Other Arab ancestry has a range that stays away from zero. Right, the boosted trees' mean absolute SHAP values, led by Other Arab ancestry with college enrollment next. The last details block, All the numbers as tables, has the values."></div>
+    </figure>
+        <p class="small">{{imp_sentence}}</p>
+      </div>
+    </details>
+    <details class="more" id="yc-d-under"><summary>Why the scores are ranks, not chances: both models under-predict</summary>
+      <div class="prose-block">
+        <figure class="yc-fig">
+      <figcaption class="yc-cap">Average predicted chance against the real first-cafe rate, {{win_oot}}<small>How to read: each bar is a model's average predicted yearly chance of a first cafe in a metro area, and the vertical line is the observed rate, {{events_oot}} first cafes ({{events_oot_rng}} across date draws); a bar shorter than the line means the model under-predicts. {{ic_cal_sentence}}</small></figcaption>
+      <div class="yc-plot" data-chart="underbars" role="img" aria-label="Bar chart of the average predicted hazard of each model in {{win_oot}} against the observed first-cafe rate of {{obs_oot}}: hazard logit {{pred_glm_oot}}, boosted trees {{pred_xgb_oot}}, hazard logit plus linear year {{pred_year_oot}}, interval-censored logit {{pred_ic_oot}}."></div>
+    </figure>
+        
+      </div>
+    </details>
+    <details class="more" id="yc-d-method"><summary>How the scores are made and what they show</summary>
+      <div class="prose-block">
+        <p>The result is a null result, meaning I found no improvement: neither model ranked metro areas better than the plain ranking by Other Arab ancestry. The 95% interval around each gap between a model and the ancestry ranking {{zero_clause}}, so these data cannot show that either model improves on counting Other Arab residents.</p>
+        <p>Each year, starting in {{yr0}}, I scored every metro area that still had no chain Yemeni cafe for how likely its first chain cafe was to open that year. In {{yr0}}, {{at_risk0}} metro areas had no chain cafe. Each score used only what was known the year before: counts of Arab ancestry from the American Community Survey, counts of Yemeni ancestry from the Census Bureau's sample microdata, college enrollment, how many Yemeni cafes already exist nearby, and how many different chains operate nearby. That score is called a hazard, meaning the chance that something that has not happened yet happens in a given year. I compared the scores with a plain ranking by &ldquo;Other Arab&rdquo; ancestry, the American Community Survey line that includes Yemeni ancestry together with other smaller groups, because the survey's tables have no separate Yemeni line.</p>
+        <p>No cafe has a single known opening date, only a window of plausible dates, so I redrew every date {{n_draws}} times and retrained the models on each version of the data; each of those versions is called a date draw.</p>
+        <p>Each test year, I trained each model on earlier years only and scored the metro areas that still had no chain cafe, then checked those scores against the first cafes that really opened. The pooled backtest puts all test years from {{y_all_0}} to {{y_all_1}} together ({{events_all}} first cafes, {{events_all_rng}} across date draws), and the out-of-time check trains the models once on data through {{y_oot_train}} and tests them on {{y_oot_0}} to {{y_oot_1}} ({{events_oot}} first cafes, {{events_oot_rng}}); {{y_oot_1}} is a partial year because the venue lists were fetched in {{last_month}}.</p>
+        <p>By AUC, which is the chance that a metro area that got a first cafe was ranked above one that did not, the ancestry ranking scores {{auc_base}} against {{auc_glm}} for the hazard logit and {{auc_xgb}} for the boosted trees, where 0.5 is a coin flip and 1 is a perfect ranking. By precision at {{k}}, which is the share of each year's {{k}} top-ranked metro areas that really got a first cafe, the ancestry ranking scores {{p20_base}} (about {{p20_base_n}} of the {{k}}), the hazard logit {{p20_glm}} and the boosted trees {{p20_xgb}}. With only a few dozen first cafes, even a perfect ranking cannot reach a precision of 1; the best possible is {{p20_ceil_all}} in the pooled backtest and {{p20_ceil_oot}} in the out-of-time check. The Brier score is how far the predicted chances were from what happened, on average; lower is better, and where AUC and precision check only the order of the metro areas, it also checks whether the chances are the right size. The out-of-time check gives the same verdict for both models.</p>
+        <p>Each line on the charts is a 95% interval, a range of values the true score could plausibly take, and when two ranges overlap heavily these data cannot tell the two scores apart. I built each range from {{n_boot}} rescorings, {{n_per_draw}} random resamples of the metro areas inside each of the {{n_draws}} date draws, so every range includes the uncertainty about when cafes opened. {{whiskers}}</p>
+        <p>Much of that ranking signal comes from metro size: ranking metro areas by total population alone, with no ancestry data, reaches an AUC of {{auc_pop}} and a precision at {{k}} of {{p20_pop}}, close to the ancestry ranking, because a larger metro area has more residents of every ancestry and more room for a new cafe. {{pop_sentence}} Neither model accounts for metro size except through its count inputs, so both partly rank metro areas by size.</p>
+        <p>Both main models also under-predict, because first-cafe openings became more frequent over time and neither main model has a time trend: in {{win_oot}} the hazard logit's average predicted hazard is {{pred_glm_oot}} per metro area and year, against an observed rate of {{obs_oot}}, so the scores are best read as a ranking and not as probabilities.</p>
+      </div>
+    </details>
+    <details class="more" id="yc-d-math"><summary>The math: the equation behind each model and score</summary>
+      <div class="prose-block yc-math">
+        <p><b>What is predicted.</b> Each row is a metro area <i>i</i> in a year <i>t</i> from {{yr0}} on, kept only while the metro area has no chain cafe. The outcome is <math><msub><mi>y</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></math>, which is 1 if the metro area's first chain cafe opens that year and 0 otherwise; after a first cafe, the metro area leaves the data.</p>
+        <p><b>The inputs.</b> Each input is measured in year <i>t</i> &minus; 1, logged as log(1 + count) where it is a count, and standardized on the training rows, so each weight is per standard deviation. The five inputs are Other Arab ancestry (American Community Survey), Yemeni ancestry (estimated from the Census Bureau's sample microdata), college enrollment, nearby Yemeni cafes (each cafe open before year <i>t</i> counted with a weight that falls by about two-thirds for every 100 km outside the metro area), and nearby chains (the number of tracked chains with a store within 300 km).</p>
+        <p><b>Hazard logit.</b> The hazard is the chance of a first chain cafe this year, given none so far. The model adds up the weighted inputs into a score <math><mi>&eta;</mi></math> and turns the score into a chance between 0 and 1:</p>
+        <math display="block"><mrow><msub><mi>h</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><mi>Pr</mi><mo stretchy="false">(</mo><msub><mi>y</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>1</mn><mo>&#x2223;</mo><mtext>no chain cafe before</mtext><mspace width="0.3em"/><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>&minus;</mo><msub><mi>&eta;</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub></mrow></msup></mrow></mfrac><mo>,</mo><mspace width="1em"/><msub><mi>&eta;</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>&beta;</mi><mn>0</mn></msub><mo>+</mo><munder><mo>&sum;</mo><mi>k</mi></munder><msub><mi>&beta;</mi><mi>k</mi></msub><msub><mi>z</mi><mrow><mi>k</mi><mo>,</mo><mi>i</mi><mo>,</mo><mi>t</mi><mo>&minus;</mo><mn>1</mn></mrow></msub></mrow></math>
+        <p>The weights <math><mi>&beta;</mi></math> are fitted by maximum likelihood over every metro-area year at risk (R's <code>glm</code> with a binomial family). Trained through {{y_oot_train}}, the fitted score is, with each weight the median across the {{n_draws}} date draws:</p>
+        {{eq_fit}}
+        <p><b>The other models.</b> The ancestry baseline is the same logit with Other Arab ancestry as its only input, so its ranking is exactly the ranking by Other Arab ancestry. The boosted trees add up 150 small trees (two levels of splits, learning rate 0.05), each fitted to the errors left by the trees before it, and pass the sum through the same logistic curve. Two extra variants are checked outside the 12 comparisons: one adds a straight-line trend in year, and an interval-censored logit uses each first cafe's whole window of possible years instead of one drawn date.</p>
+        <p><b>Date draws.</b> In each of {{n_draws}} draws, every venue's opening date is drawn at random from its window, each day equally likely; the outcome and the two nearby-cafe inputs are rebuilt from the drawn dates, and every model is refit.</p>
+        <p><b>The scores.</b> Over the <i>N</i> test rows, with <math><msub><mi>n</mi><mn>1</mn></msub></math> first cafes and <math><msub><mi>n</mi><mn>0</mn></msub></math> rows without one, <i>T</i> test years and <math><msub><mi>E</mi><mi>t</mi></msub></math> first cafes in year <i>t</i>:</p>
+        <math display="block"><mrow><mtext>AUC</mtext><mo>=</mo><mfrac><mrow><msub><mo>&sum;</mo><mrow><mi>i</mi><mo>:</mo><msub><mi>y</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow></msub><mtext>rank</mtext><mo stretchy="false">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>&minus;</mo><msub><mi>n</mi><mn>1</mn></msub><mo stretchy="false">(</mo><msub><mi>n</mi><mn>1</mn></msub><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>/</mo><mn>2</mn></mrow><mrow><msub><mi>n</mi><mn>1</mn></msub><msub><mi>n</mi><mn>0</mn></msub></mrow></mfrac></mrow></math>
+<math display="block"><mrow><mtext>Precision at {{k}}</mtext><mo>=</mo><mfrac><mn>1</mn><mrow><mn>{{k}}</mn><mi>T</mi></mrow></mfrac><munder><mo>&sum;</mo><mi>t</mi></munder><munder><mo>&sum;</mo><mrow><mi>i</mi><mo>&isin;</mo><mtext>top {{k}} in</mtext><mspace width="0.25em"/><mi>t</mi></mrow></munder><msub><mi>y</mi><mrow><mi>i</mi><mi>t</mi></mrow></msub><mo>,</mo><mspace width="1em"/><mtext>best possible</mtext><mo>=</mo><mfrac><mrow><msub><mo>&sum;</mo><mi>t</mi></msub><mi>min</mi><mo stretchy="false">(</mo><msub><mi>E</mi><mi>t</mi></msub><mo>,</mo><mn>{{k}}</mn><mo stretchy="false">)</mo></mrow><mrow><mn>{{k}}</mn><mi>T</mi></mrow></mfrac></mrow></math>
+<math display="block"><mrow><mtext>Brier</mtext><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>&sum;</mo><mi>i</mi></munder><msup><mrow><mo stretchy="false">(</mo><msub><mi>p</mi><mi>i</mi></msub><mo>&minus;</mo><msub><mi>y</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><mn>2</mn></msup></mrow></math>
+        <p><b>Gaps, intervals and the verdict.</b> Each gap is a model's score minus the baseline's on the same rows, <math><mi>&Delta;</mi><mo>=</mo><msub><mtext>score</mtext><mtext>model</mtext></msub><mo>&minus;</mo><msub><mtext>score</mtext><mtext>baseline</mtext></msub></math>, reversed for the Brier score so that a positive gap always favors the model. Inside each date draw, {{n_per_draw}} resamples draw metro areas with replacement, each bringing all its years, which gives {{n_boot}} gaps in all; the 95% interval runs from the 2.5th to the 97.5th percentile of those gaps. A gap counts as a win or a loss only when the interval leaves out zero and its end nearest zero, <i>L</i>, is far enough from zero:</p>
+        <math display="block"><mrow><mo stretchy="false">|</mo><mi>L</mi><mo stretchy="false">|</mo><mo>&ge;</mo><mn>2</mn><mo>&middot;</mo><msub><mtext>SE</mtext><mtext>MC</mtext></msub><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo></mrow></math>
+        <p>Here the Monte Carlo standard error is the standard deviation of that interval end across 200 resamples of the {{n_draws}} date draws, which measures how much the end would move in another run of the same analysis.</p>
+      </div>
+    </details>
+    <details class="more" id="yc-d-extra"><summary>Extra comparisons and the trend check</summary>
+      <div class="prose-block">
+        <p>{{ic_sentence}} The linear-year variant is the one comparison on this page that a model wins, and it is discussed below. These comparisons are not among the 12.</p>
+        <figure class="yc-fig">
+          <figcaption class="yc-cap">Gap to the baseline: population alone and the two extra variants<small>Same reading as above, but each panel has its own scale. The hazard logit plus linear year and the interval-censored logit are extra variants.</small></figcaption>
+          <div class="yc-plot" data-chart="gaps" data-set="extra" role="img" aria-label="Gap to the baseline for population alone, the linear-year variant and, out of time, the interval-censored logit, with 95% intervals. The tables below have the numbers."></div>
+          <div class="yc-key" data-key="models-extra"></div>
+        </figure>
+        <h3 id="sensitivity">Trend check: the linear-year model</h3>
+        <p>One variant of the hazard logit adds a straight-line trend in calendar year, and I count it outside the 12 comparisons: my project plan named the hazard logit and the boosted trees as the two main models, and I added this variant only to ask why they under-predict, so the first of the three numbers at the top does not include it. In {{win_oot}} its Brier score is {{year_brier_oot}} lower than the baseline's (95% interval for the gap {{year_brier_oot_lo}} to {{year_brier_oot_hi}}), the one verdict on this page in which a model beats the baseline. The same variant is not distinguishable from the baseline in the pooled backtest (Brier gap {{year_brier_all}}, interval {{year_brier_all_lo}} to {{year_brier_all_hi}}) or on AUC in {{win_oot}} (gap {{year_auc_oot}}, interval {{year_auc_oot_lo}} to {{year_auc_oot_hi}}).</p>
+        <p>That pattern points to the missing time trend and not to better predictors: the trend lifts the average predicted hazard to {{pred_year_oot}} in {{win_oot}}, closer to the observed {{obs_oot}}, which improves the Brier score without improving the ranking. The same variant over-predicts in {{win_early}} ({{pred_year_early}} against {{obs_early}}). The research project's sensitivity file holds {{n_cmp_sens}} comparisons of model, measure, window and variant against the baseline; {{n_cmp_better}} read &ldquo;better than baseline&rdquo;, {{n_cmp_worse}} read &ldquo;worse than baseline&rdquo; and the other {{n_cmp_flat}} are not distinguishable from it, so a few verdicts of either kind can arise by chance and each one should be read next to the others. In the charts, the hollow circle marks this variant.</p>
+      </div>
+    </details>
+    <details class="more" id="yc-d-cal"><summary>Calibration in detail</summary>
+      <div class="prose-block">
+        <p>Calibration asks whether the predicted hazards match what happened: a model that gives 5% to a group of metro areas is calibrated if about 5% of them get a first cafe. In {{win_oot}} the observed rate was about {{under_x}} times the hazard logit's average prediction. The scatter splits every metro area and year in the pooled test years into six risk groups, from the lowest to the highest predicted hazard, for each model, and compares each group's mean prediction with the share of its metro areas that got a first cafe. A model that predicts well would lie along the dashed line, and in {{bins_above}} groups (both models together) the observed rate sits above that line, so both models under-predict.</p>
+        <figure class="yc-fig">
+          <figcaption class="yc-cap">Observed first-cafe rate against predicted hazard, six risk groups per model, test years {{win_all}}<small>Dots above the dashed line mean more first cafes than predicted. Both axes use a square-root scale, which spreads out the many low-risk groups so they stay visible, and the vertical lines are 95% intervals.</small></figcaption>
+          <div class="yc-plot" data-chart="calibration" role="img" aria-label="Calibration chart. In every risk group for both main models, the observed first-cafe rate is above the predicted hazard. The tables below have the numbers."></div>
+          <div class="yc-key" data-key="cal"></div>
+        </figure>
+        {{t_cal}}<br>{{t_calbins}}
+      </div>
+    </details>
+    <details class="more" id="yc-t-scores"><summary>The scores themselves, with the baseline's interval as a band</summary>
+      <figure class="yc-fig">
+        <figcaption class="yc-cap">Scores with 95% intervals, pooled backtest, {{win_all}}<small>Each dot is a score and each line a 95% interval. The shaded band is the baseline's interval; overlapping it does not mean there is no difference, and the gap charts are the sharper test.</small></figcaption>
+        <div class="yc-plot" data-chart="levels" data-window="pooled" role="img" aria-label="Scores for precision at 20, Brier score and AUC with 95% intervals for each model and the baseline, pooled backtest. Every model's interval overlaps the baseline's. The tables below have the numbers."></div>
+      </figure>
+      <figure class="yc-fig">
+        <figcaption class="yc-cap">Scores with 95% intervals, out-of-time check, {{win_oot}}<small>Models trained through {{y_oot_train}}, tested on {{win_oot}}.</small></figcaption>
+        <div class="yc-plot" data-chart="levels" data-window="oot" role="img" aria-label="Scores for precision at 20, Brier score and AUC with 95% intervals for each model and the baseline, out-of-time check. The tables below have the numbers."></div>
+      </figure>
+    </details>
+    <details class="more" id="yc-t-gaps"><summary>All the numbers as tables</summary>{{t_importance}}<br>{{t_pooled_metrics}}<br>{{t_pooled_gaps}}<br>{{t_oot_metrics}}<br>{{t_oot_gaps}}</details>
+  </section>
+
+  <section id="forecast" class="level2">
+    <h2>The draft top {{k}}</h2>
+    <p class="yc-callout"><b>Draft ranking, not a prediction, and not released:</b> it can change before a dated release. Neither model beat the ancestry baseline, so treat it as questions to check. Metro areas that already have a chain cafe cannot appear.</p>
+    <figure class="yc-fig">
+      <figcaption class="yc-cap">The hazard logit's draft top {{k}} for {{fy}}<small>How to read: metro areas are in the model's order. The last column shows how far the model moves each one from its rank by Other Arab ancestry; a big upward move is where the model disagrees most with ancestry. Lighter names dropped out of the top {{k}} in some date draws. * Connecticut: earlier training years used approximated data. This is a draft ranking, not a prediction.</small></figcaption>
+      <div class="yc-plot" data-chart="rank" role="img" aria-label="Ranked list of the draft top {{k}} metro areas with each one's rank by Other Arab ancestry. A draft ranking, not a prediction. The table in the details below has the same numbers."></div>
+    </figure>
+    <details class="more" id="yc-d-forecast"><summary>The draft table, how to read the scores, and the Connecticut note</summary>
+      <div class="prose-block">
+        <p>The table ranks the {{n_fc}} metro areas that still have no chain cafe by the hazard logit's score for a first chain cafe in {{fy}}, with the boosted trees' score beside it. Metro areas that already have a chain cafe cannot appear, however large their Yemeni communities, because the outcome is the first chain cafe in a metro area.</p>
+        <p>Read each score as a rank and not as a chance: in {{win_oot}} the real first-cafe rate was {{under_x}} times the hazard logit's average score, so {{top_score}} for {{top_city}} does not mean a {{top_pct}} percent chance. Multiplying the scores by {{under_x}} would not fix that either, because the gap between predicted and observed differs from one risk group to another (see Calibration in detail). The two models also sometimes disagree sharply, as for {{dis_city}} ({{dis_glm}} against {{dis_xgb}}).</p>
+        <p>The date-draws column shows how many of the {{n_draws}} versions of the data, each with every uncertain opening date redrawn, kept the metro area in the top {{k}}. {{announced_sentence}}</p>
+        {{t_forecast}}
+        <p class="small"><span class="ct">*</span> Connecticut. For the earlier training years, the models used Connecticut metro-area data that were approximated by allocating county tables. The {{fy}} predictors for these rows are not approximated, and dropping the Connecticut metro areas changes the hazard logit's pooled AUC gap to the baseline from {{ct_auc_main}} to {{ct_auc_drop}}, with the verdict unchanged. {{n_ct_top}} of the top {{k}} rows are Connecticut metro areas.</p>
+        <p>{{in_both}} of the top {{k}} metro areas also appear among the top {{k}} by Other Arab ancestry, and {{out_both}} do not. The hazard logit ranks {{big_txt}} far higher than the ancestry ranking does, and the backtest finds no evidence that these differences improve the forecast.</p>
+      </div>
+    </details>
+  </section>
+
+  <section id="limits" class="level2 dp-limits">
+    <h2>What limits this</h2>
+    <ul class="limits-list">
+{{li_limits}}
+    </ul>
+  </section>
+
+  <section id="data" class="level2">
+    <h2>Data and code</h2>
+    <p>The dataset, code and replication files are on GitHub at <a href="https://github.com/Maljahmi/yemeni-coffee-map">Maljahmi/yemeni-coffee-map</a>. To correct or remove a venue, <a href="https://github.com/Maljahmi/yemeni-coffee-map/issues">open an issue</a> or email <a href="mailto:maljahmi00@gmail.com">maljahmi00@gmail.com</a>. I will honor any removal request.</p>
+    <details class="more" id="yc-d-credits"><summary>Sources and credits</summary>
+      <div class="yc-credit">
+        <p>Ancestry and college enrollment counts come from the American Community Survey and state outlines from the Census Bureau's cartographic boundary files. Some venue locations contain data from OpenStreetMap, &copy; OpenStreetMap contributors, available under the <a href="https://www.openstreetmap.org/copyright">Open Database License</a>. Opening-date windows use dated copies of store-locator pages from the <a href="https://archive.org">Internet Archive</a> and local news stories found through <a href="https://www.gdeltproject.org/">the GDELT Project</a>. No Google Maps or Google Places content is stored or published.</p>
+        <p>Numbers and charts are generated from the research project's outputs (commit {{commit}}{{dirty}}, copied {{copied}}) by <a href="make_site_page.R">make_site_page.R</a>; the figures quoted in the text are in <a href="numbers.json">numbers.json</a>. Data card version {{dc_version}}.</p>
+      </div>
+    </details>
+  </section>
+</main>
+
+<script src="../../assets/js/d3.min.js"></script>
+<script src="yemeni-coffee.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+osm_key,cafe_id,note
+node/13713785027,qamaria_duluth-ga,Confirmed on the Qamaria store-locator widget 2026-11-19; locator coordinate is 363 m from the OSM node
+node/9872497206,qamaria_troy-mi,Confirmed on the Qamaria store-locator widget 2026-11-19; locator coordinate is 539 m from the OSM node
+node/7490240217,qamaria_commerce-charter-twp-mi,Confirmed on the Qamaria store-locator widget 2026-11-19; the locator (Census) coordinate is right and the OSM node (North Commerce Road, no address, last edited 2021) is misplaced: the widget reports 24.62 miles from Detroit, the locator point is 24.4 and the OSM node 29.2 (checked 2026-11-21)

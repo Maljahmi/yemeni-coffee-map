@@ -1,0 +1,11 @@
+cafe_id,name,chain,address,city,state,zip,lat,lon,hours,hours_raw,status,location_source,source_url,fetched_at
+mokafe_1022-main-st-nj,"MOKAFÉ • Paterson, NJ",MOKAFÉ,1022 Main St,Paterson,NJ,07503,40.893071833374,-74.158084608672,NA,NA,open,store_locator,https://mymokafe.com/pages/locations,2026-11-19T23:09:58Z
+mokafe_687-8th-ave-ny,"MOKAFÉ • New York, NY",MOKAFÉ,687 8th Ave,New York,NY,10036,40.758195070618,-73.989173967054,NA,NA,open,store_locator,https://mymokafe.com/pages/locations,2026-11-19T23:09:58Z
+mokafe_2138-caton-ave-ny,"MOKAFÉ to Go • Brooklyn, NY",MOKAFÉ,2138 Caton Ave,Brooklyn,NY,11226,40.652874618875,-73.959248614803,NA,NA,open,store_locator,https://mymokafe.com/pages/locations,2026-11-19T23:09:58Z
+mokafe_1059-manhattan-ave-ny,"MOKAFÉ to Go #2 • Brooklyn, NY",MOKAFÉ,1059 Manhattan Ave,Brooklyn,NY,11222,40.734933252811,-73.955113485959,NA,NA,open,store_locator,https://mymokafe.com/pages/locations,2026-11-19T23:09:58Z
+mokafe_25-73-steinway-st-ny,"MOKAFÉ Astoria • Queens, NY",MOKAFÉ,25-73 Steinway St,Queens,NY,11103,40.766131598872,-73.913082036556,NA,NA,open,store_locator,https://mymokafe.com/pages/locations,2026-11-19T23:09:58Z
+mokafe_273-16th-st-nj,"MOKAFÉ • Jersey City, NJ",MOKAFÉ,273 16th St,Jersey City,NJ,07310,40.733297867079,-74.044298992091,NA,NA,open,store_locator,https://mymokafe.com/pages/locations,2026-11-19T23:09:58Z
+mokafe_600-harbor-blvd-nj,"MOKAFÉ • Weehawken, NJ",MOKAFÉ,600 Harbor Blvd,Weehawken,NJ,07086,40.7600589,-74.0218974,NA,NA,open,store_locator,https://mymokafe.com/pages/locations,2026-11-19T23:09:58Z
+mokafe_799-manhattan-ave-ny,"MOKAFÉ Greenpoint • Brooklyn, NY",MOKAFÉ,799 Manhattan Ave,Brooklyn,NY,11222,40.72785112065,-73.953195129034,NA,NA,open,store_locator,https://mymokafe.com/pages/locations,2026-11-19T23:09:58Z
+mokafe_223-main-st-nj,"MOKAFÉ Fort Lee • Fort Lee, NJ",MOKAFÉ,223 Main St,Fort Lee,NJ,07024,40.851415897455,-73.971150789932,NA,NA,open,store_locator,https://mymokafe.com/pages/locations,2026-11-19T23:09:58Z
+mokafe_606-broadhollow-rd-ny,MOKAFÉ Long Island,MOKAFÉ,606 Broadhollow Rd,Melville,NY,11747,40.75916734602,-73.422386846333,NA,NA,open,store_locator,https://mymokafe.com/pages/locations,2026-11-19T23:09:58Z

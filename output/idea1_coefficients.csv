@@ -1,0 +1,18 @@
+model,term,estimate,lo,hi,note
+glm,(Intercept),-7.003128034054324,-7.773093875536048,-6.576595410613044,median and 2.5 to 97.5 percent across draws
+glm,franchise,0.2306675202316703,-0.14769272408745535,0.5594529218594656,median and 2.5 to 97.5 percent across draws
+glm,log_arab_other,2.2697176263628434,1.6382295011807688,3.227233551925332,median and 2.5 to 97.5 percent across draws
+glm,log_college,0.11766042591772113,-0.40015626668294846,0.5321747592266288,median and 2.5 to 97.5 percent across draws
+glm,log_exposure,0.0863816512334294,-0.15736495079721058,0.3525023514907111,median and 2.5 to 97.5 percent across draws
+glm,log_yemeni,-0.03477944721337803,-0.31752442724109736,0.22456064949443735,median and 2.5 to 97.5 percent across draws
+glm_ic,(Intercept),-7.09316494389833,NA,NA,"full-information interval-censored fit on every year, in sample, all-latest features"
+glm_ic,log_arab_other,2.8942817022032767,NA,NA,"full-information interval-censored fit on every year, in sample, all-latest features"
+glm_ic,log_yemeni,-0.06402656700869779,NA,NA,"full-information interval-censored fit on every year, in sample, all-latest features"
+glm_ic,log_college,0.2347189360572519,NA,NA,"full-information interval-censored fit on every year, in sample, all-latest features"
+glm_ic,log_exposure,0.38325442046817365,NA,NA,"full-information interval-censored fit on every year, in sample, all-latest features"
+glm_ic,franchise,0.4962737103746627,NA,NA,"full-information interval-censored fit on every year, in sample, all-latest features"
+xgb_mean_abs_shap,franchise,0.1410803475323596,0.011311449929545477,0.3357253914347561,median and 2.5 to 97.5 percent across draws
+xgb_mean_abs_shap,log_arab_other,1.3716663705483096,0.8669132313853752,1.742975714070475,median and 2.5 to 97.5 percent across draws
+xgb_mean_abs_shap,log_college,0.9439460596783077,0.45855730711518694,1.4973586279824445,median and 2.5 to 97.5 percent across draws
+xgb_mean_abs_shap,log_exposure,0.3504373228277121,0.13895197950975693,0.5973498471259739,median and 2.5 to 97.5 percent across draws
+xgb_mean_abs_shap,log_yemeni,0.16952198839318233,0.07119707962609922,0.5233092836591683,median and 2.5 to 97.5 percent across draws

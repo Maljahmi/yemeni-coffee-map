@@ -1,0 +1,10 @@
+zip,state,county_fips,county_name,note
+60564,IL,17197,Will,"ZIP also covers DuPage (17043); both counties are in the Chicago CBSA"
+75071,TX,48085,Collin,
+77388,TX,48201,Harris,
+77433,TX,48201,Harris,
+75078,TX,48085,Collin,"ZIP also covers part of Denton (48121); both counties are in the Dallas-Fort Worth CBSA"
+48201,MI,26163,Wayne,
+40202,KY,21111,Jefferson,
+40204,KY,21111,Jefferson,
+78753,TX,48453,Travis,

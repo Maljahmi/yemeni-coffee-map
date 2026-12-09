@@ -1,0 +1,3 @@
+osm_key,cafe_id,checked_on,reason
+node/14220872306,osm_node_14220872306,2026-11-23,"Named Arwa Coffee House in Minneapolis, but arwacoffee.com lists no Minneapolis store and the OpenStreetMap node carries only amenity=cafe, a check date and the name, with no cuisine or other tag tying it to Yemeni coffee; mislabeled as the Arwa chain, so removed (hand check by Mohamed Aljahmi, 2026-11-23)"
+node/3363641820,osm_node_3363641820,2026-11-23,"Named Haraz Coffee House at 970 Baxter Ave, Louisville, but Haraz's own state pages (read 2026-11-19) list no Kentucky store and Mohamed Aljahmi found no open Haraz in Louisville on 2026-11-23; treated as a stale OpenStreetMap chain row and removed"

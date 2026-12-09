@@ -1,0 +1,10 @@
+source(here::here("R", "fetch.R"))
+source(here::here("R", "dates_gdelt.R"))
+source(here::here("R", "dates_pipeline.R"))
+source(here::here("R", "dates_outputs.R"))
+stores <- readr::read_csv(here::here("data", "clean", "locator_stores.csv"),
+                          col_types = readr::cols(.default = "c"))
+message("gdelt jobs: ", nrow(gdelt_jobs(stores)))
+res <- gdelt_fetch_all(stores)
+readr::write_csv(res, here::here("output", "gdelt_articles.csv"))
+message("gdelt done: ", nrow(res), " article rows")

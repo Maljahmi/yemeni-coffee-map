@@ -1,0 +1,9 @@
+group,ownership_basis,evidence,source_url,checked_on
+Arwa,self_identified,"Locations page names the business Arwa Yemeni Coffee and calls its Richardson cafe the first Yemeni coffee shop in Texas; no owner is named",https://arwacoffee.com/locations/,2026-11-19
+Qahwah House,self_identified,"Locations page describes authentic Yemeni coffee culture and the cultural heritage of Yemen; no owner is named",https://qahwahhouse.com/locations,2026-11-19
+Qamaria,self_identified,"Cafe page is titled Qamaria Yemeni Coffee Co. and says the coffee is made from Yemeni beans; no owner is named",https://www.qamariacoffee.com/cafes,2026-11-19
+Moka & Co,self_identified,"Locations page calls the brand a specialty Yemeni cafe based in New York; no owner is named",https://mokanco.com/locations/,2026-11-19
+MOKAFÉ,self_identified,"Locations page title calls the stores Yemeni coffee shops in NYC and NJ; no owner is named",https://mymokafe.com/pages/locations,2026-11-19
+Haraz,not_documented,"The cached locations pages do not mention Yemen; press coverage of the Dearborn origin (notes in chain_founding.csv) was not read for ownership",https://harazcoffeehouse.com/pages/locations-and-hours,2026-11-19
+Delah Coffee,self_identified,"Home page describes the business as specialty Yemeni coffee (logged in location_checks.csv); no owner is named",https://delahcoffee.com/,2026-11-21
+audit_bilqis-coffee-bay-ridge-ny,self_identified,"Brooklyn Paper presents Bilqis Coffee as a new specialty coffee shop serving Yemeni coffee, with Yemeni beans and a Yemeni pastry; the story names a founder and a general manager but does not say who owns it",https://www.brooklynpaper.com/bilquis-coffee-yemen-history-bay-ridge/,2026-11-21

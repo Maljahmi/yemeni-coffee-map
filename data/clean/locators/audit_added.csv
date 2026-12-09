@@ -1,0 +1,2 @@
+cafe_id,name,chain,address,city,state,zip,lat,lon,hours,hours_raw,status,location_source,source_url,fetched_at
+audit_bilqis-coffee-bay-ridge-ny,Bilqis Coffee,,8018 Fifth Ave,Brooklyn,NY,11209,40.625628695967,-74.024293539884,,,open,news_story,https://www.brooklynpaper.com/bilquis-coffee-yemen-history-bay-ridge/,2026-11-21T07:10:00Z
