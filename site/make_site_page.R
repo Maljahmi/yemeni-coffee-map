@@ -460,7 +460,7 @@ mark <- function(kind, cls) {
 n_each <- 6L                                  # 3 measures x 2 test periods per main model
 stopifnot(all(table(mg$model) == n_each))
 n_win <- function(m) sum(mg$verdict[mg$model == m] == "better than baseline")
-score <- function(m) sprintf("AUC %s, precision at %d %s", val(W_ALL, m, "auc"), K, val(W_ALL, m, "p20"))
+score <- function(m) sprintf("Its top %d caught %.1f first cafes a year on average; AUC %s", K, one(met, window == W_ALL, model == m, metric == "p20")$estimate * K, val(W_ALL, m, "auc"))
 mcard <- function(cls, kind, name, tag, chips, how, result)
   sprintf('<article class="mcard"><h3>%s<span>%s</span><em class="mtag">%s</em></h3><ul class="chips">%s</ul><p>%s</p><p class="mres">%s</p></article>',
           mark(kind, cls), esc(name), esc(tag), paste0("<li>", esc(chips), "</li>", collapse = ""), esc(how), esc(result))
@@ -533,6 +533,9 @@ li <- c(
       sprintf("Only %d closed %s appear, so the models learn mostly from stores that lasted.", N$cl_n, N$cl_word),
       sprintf("The venue list is a snapshot from %s. Only %d closed %s appear, found by comparing older Internet Archive captures, and a store that opened and closed between two captures never appears. The two inputs that count nearby cafes and nearby chains treat closed stores as still open, because the data have no closing dates, so the models learn mostly from stores that lasted long enough to be found, which is a survivorship bias.",
               last_month, N$cl_n, N$cl_word)),
+  lim("lim-ancestry", "Arab ancestry is measured indirectly.",
+      "The census has no Arab race category, so the ancestry inputs rest on a self-reported ancestry question.",
+      "The census race question has no Arab or Middle Eastern category, so most Arab Americans are counted as White and race data cannot identify them. The models instead use the American Community Survey's open-ended ancestry question, where people write in their origin. The baseline and the main ancestry input come from the \"Other Arab\" line of table B04006, which folds Yemeni ancestry together with other smaller Arab groups, so the baseline measures a broad Arab presence rather than a Yemeni community specifically. The Yemeni input counts people who wrote Yemeni in the Census Bureau's sample microdata. Both counts are floors, because many people of Arab origin write \"American\" or leave the question blank, and both are noisy in small metro areas, where the models use the estimates without their margins of error. A Middle Eastern or North African category added to the federal standards in 2024 may measure this population directly in later data. Section 12 of the methodology has the full note."),
   lim("lim-outcome", "The outcome is chain diffusion, not community presence.",
       "A first chain cafe shows where a chain opens, not where Yemeni communities are.",
       sprintf("The outcome is the first store of a tracked chain in a metro area, so even a good forecast would show only where a chain might open, which depends on franchise networks, real estate and chain strategy as much as on where Yemeni Americans live. A metro area with a long-standing Yemeni community and no chain cafe counts as no event. Counting the first venue of any kind, independents included, as an extra check gives a hazard logit AUC gap to the baseline of %s (95%% interval %s to %s), again not distinguishable from zero. \"Yemeni\" in the data means presented as Yemeni, because no row documents who owns the venue.",
