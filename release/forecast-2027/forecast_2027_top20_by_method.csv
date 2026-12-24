@@ -1,0 +1,61 @@
+method,rank,score,cbsa_code,cbsa_name,connecticut_flag,coming_soon_flag,independent_venues_open
+hazard_logit,1,0.294232,25540,"Hartford-West Hartford-East Hartford, CT",TRUE,FALSE,0
+hazard_logit,2,0.268083,41180,"St. Louis, MO-IL",FALSE,FALSE,0
+hazard_logit,3,0.203253,14860,"Bridgeport-Stamford-Danbury, CT",TRUE,TRUE,0
+hazard_logit,4,0.200038,38300,"Pittsburgh, PA",FALSE,FALSE,0
+hazard_logit,5,0.192776,33700,"Modesto, CA",FALSE,FALSE,0
+hazard_logit,6,0.188952,28880,"Kiryas Joel-Poughkeepsie-Newburgh, NY",FALSE,FALSE,1
+hazard_logit,7,0.169517,12540,"Bakersfield-Delano, CA",FALSE,FALSE,0
+hazard_logit,8,0.157578,44700,"Stockton-Lodi, CA",FALSE,FALSE,0
+hazard_logit,9,0.139062,28020,"Kalamazoo-Portage, MI",FALSE,FALSE,0
+hazard_logit,10,0.131526,25420,"Harrisburg-Carlisle, PA",FALSE,FALSE,1
+hazard_logit,11,0.131002,19430,"Dayton-Kettering-Beavercreek, OH",FALSE,TRUE,0
+hazard_logit,12,0.119251,16580,"Champaign-Urbana, IL",FALSE,FALSE,0
+hazard_logit,13,0.115348,46540,"Utica-Rome, NY",FALSE,FALSE,0
+hazard_logit,14,0.112946,47930,"Waterbury-Shelton, CT",TRUE,FALSE,0
+hazard_logit,15,0.107342,45940,"Trenton-Princeton, NJ",FALSE,FALSE,0
+hazard_logit,16,0.098594,47300,"Visalia, CA",FALSE,FALSE,0
+hazard_logit,17,0.089928,41500,"Salinas, CA",FALSE,FALSE,0
+hazard_logit,18,0.084797,10900,"Allentown-Bethlehem-Easton, PA-NJ",FALSE,FALSE,0
+hazard_logit,19,0.083876,17900,"Columbia, SC",FALSE,FALSE,0
+hazard_logit,20,0.076533,49340,"Worcester, MA",FALSE,FALSE,0
+boosted_trees,1,0.413762,25540,"Hartford-West Hartford-East Hartford, CT",TRUE,FALSE,0
+boosted_trees,2,0.319202,14860,"Bridgeport-Stamford-Danbury, CT",TRUE,TRUE,0
+boosted_trees,3,0.292261,41180,"St. Louis, MO-IL",FALSE,FALSE,0
+boosted_trees,4,0.277911,38300,"Pittsburgh, PA",FALSE,FALSE,0
+boosted_trees,5,0.183519,12540,"Bakersfield-Delano, CA",FALSE,FALSE,0
+boosted_trees,6,0.175037,49340,"Worcester, MA",FALSE,FALSE,0
+boosted_trees,7,0.16555,17900,"Columbia, SC",FALSE,FALSE,0
+boosted_trees,8,0.158205,19430,"Dayton-Kettering-Beavercreek, OH",FALSE,TRUE,0
+boosted_trees,9,0.135736,24860,"Greenville-Anderson-Greer, SC",FALSE,FALSE,0
+boosted_trees,10,0.135522,36420,"Oklahoma City, OK",FALSE,FALSE,0
+boosted_trees,11,0.103192,38900,"Portland-Vancouver-Hillsboro, OR-WA",FALSE,FALSE,0
+boosted_trees,12,0.07194,40380,"Rochester, NY",FALSE,FALSE,0
+boosted_trees,13,0.071333,47260,"Virginia Beach-Chesapeake-Norfolk, VA-NC",FALSE,FALSE,0
+boosted_trees,14,0.061712,29820,"Las Vegas-Henderson-North Las Vegas, NV",FALSE,FALSE,0
+boosted_trees,15,0.057347,46540,"Utica-Rome, NY",FALSE,FALSE,0
+boosted_trees,16,0.057019,28940,"Knoxville, TN",FALSE,FALSE,0
+boosted_trees,17,0.055131,10900,"Allentown-Bethlehem-Easton, PA-NJ",FALSE,FALSE,0
+boosted_trees,18,0.052623,47300,"Visalia, CA",FALSE,FALSE,0
+boosted_trees,19,0.048082,23540,"Gainesville, FL",FALSE,FALSE,0
+boosted_trees,20,0.04511,40980,"Saginaw, MI",FALSE,FALSE,0
+ancestry_baseline,1,3541,38900,"Portland-Vancouver-Hillsboro, OR-WA",FALSE,FALSE,0
+ancestry_baseline,2,2396,38300,"Pittsburgh, PA",FALSE,FALSE,0
+ancestry_baseline,3,1992,29820,"Las Vegas-Henderson-North Las Vegas, NV",FALSE,FALSE,0
+ancestry_baseline,4,1881,12540,"Bakersfield-Delano, CA",FALSE,FALSE,0
+ancestry_baseline,5,1706,41180,"St. Louis, MO-IL",FALSE,FALSE,0
+ancestry_baseline,6,1654,25540,"Hartford-West Hartford-East Hartford, CT",TRUE,FALSE,0
+ancestry_baseline,7,1641,44060,"Spokane-Spokane Valley, WA",FALSE,FALSE,0
+ancestry_baseline,8,1606,33700,"Modesto, CA",FALSE,FALSE,0
+ancestry_baseline,9,1399,35380,"New Orleans-Metairie, LA",FALSE,FALSE,0
+ancestry_baseline,10,1383,19430,"Dayton-Kettering-Beavercreek, OH",FALSE,TRUE,0
+ancestry_baseline,11,1233,47300,"Visalia, CA",FALSE,FALSE,0
+ancestry_baseline,12,1187,44700,"Stockton-Lodi, CA",FALSE,FALSE,0
+ancestry_baseline,13,1170,12940,"Baton Rouge, LA",FALSE,FALSE,0
+ancestry_baseline,14,1165,27140,"Jackson, MS",FALSE,FALSE,0
+ancestry_baseline,15,1134,22020,"Fargo, ND-MN",FALSE,FALSE,0
+ancestry_baseline,16,1096,17900,"Columbia, SC",FALSE,FALSE,0
+ancestry_baseline,17,1046,25420,"Harrisburg-Carlisle, PA",FALSE,FALSE,1
+ancestry_baseline,18,950,46540,"Utica-Rome, NY",FALSE,FALSE,0
+ancestry_baseline,19,918,34820,"Myrtle Beach-Conway-North Myrtle Beach, SC",FALSE,FALSE,0
+ancestry_baseline,20,888,28880,"Kiryas Joel-Poughkeepsie-Newburgh, NY",FALSE,FALSE,1
