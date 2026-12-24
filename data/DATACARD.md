@@ -60,7 +60,7 @@ The dataset's coverage is uneven, and the places below are where the gap is larg
 
 - **Michigan.** All 31 Michigan rows are chain stores (Haraz, Moka & Co, Qahwah House and Qamaria); no non-chain Michigan venue is in the file (0 of 39), although the Detroit-Warren-Dearborn area holds about 38% of the 2024 Yemeni PUMS estimate. The Yemeni venues that OpenStreetMap maps in Dearborn (Alnawras, Sheeba) and Hamtramck (Yemen Cafe) are in the restaurant file, which means the dataset shows Michigan through chains only.
 - **Brooklyn (Bay Ridge and Atlantic Avenue).** The one Brooklyn venue that matched in OpenStreetMap (Al-Shaybani) is in the restaurant file, and the Bay Ridge and Atlantic Avenue cafes named in the review are not in the dataset at all.
-- **Buffalo and Visalia.** These are the fourth and fifth largest Yemeni CBSAs by the 2024 PUMS estimate, and neither has a listing.
+- **Buffalo and Visalia.** These are the fourth and fifth largest Yemeni CBSAs by the 2024 PUMS estimate, and the file covers them thinly. The Buffalo area has two venues, both chain stores (Haraz in Buffalo and Qamaria in Williamsville) and no independent. The Visalia area has none.
 - **California.** 26 of the 39 non-chain venues are in California, which reflects OpenStreetMap mapping effort as much as the state's Yemeni population.
 
 **Recall audit (2026-11-21).** The audit read local news sites and found few venues, so the numbers below describe how little the approved sources could show and are not a recall estimate for the place. It made 51 requests (`data/manual/recall_audit_requests.csv`, cap 150) to approved news hosts, each after a robots.txt check; every venue it found is in `data/manual/recall_audit_findings.csv`.
